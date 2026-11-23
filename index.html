@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salman Ravy — Mechatronics Engineering Portfolio</title>
+
+    <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono (with crisp offline system fallbacks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           SWISS-INDUSTRIAL DESIGN TOKENS & BASE RESET
+        ===================================================================== */
+        :root {
+            --bg-paper: #F4F3EE;
+            --bg-surface: #ECEAE3;
+            --bg-card: #F9F8F4;
+            --ink-primary: #111111;
+            --ink-slate: #57554E;
+            --hairline: #D8D5CC;
+            --signal: #C84B31;
+            --signal-soft: rgba(200, 75, 49, 0.08);
+            --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+            --radius: 2px;
+            --max-width: 1360px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, p, ul, ol {
+            margin: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Focus ring for keyboard accessibility */
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--signal);
+            outline-offset: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =====================================================================
+           STICKY TOP UTILITY BAR
+        ===================================================================== */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--bg-paper);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 54px;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-wordmark {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-primary);
+            white-space: nowrap;
+        }
+
+        .brand-wordmark:hover {
+            color: var(--signal);
+        }
+
+        .bar-divider {
+            color: var(--hairline);
+            user-select: none;
+        }
+
+        .live-clock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-slate);
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--signal);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-left: auto;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 900px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            padding: 0.35rem 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ink-primary);
+            border-bottom-color: var(--signal);
+        }
+
+        /* Segmented EN | TR Language Switcher */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            padding: 0.38rem 0.65rem;
+            color: var(--ink-slate);
+            transition: background-color 0.15s ease, color 0.15s ease;
+            min-height: 32px;
+        }
+
+        .lang-btn + .lang-btn {
+            border-left: 1px solid var(--hairline);
+        }
+
+        .lang-btn.active {
+            background-color: var(--ink-primary);
+            color: var(--bg-paper);
+        }
+
+        .lang-btn:not(.active):hover {
+            background-color: var(--bg-card);
+            color: var(--ink-primary);
+        }
+
+        /* Mobile compact nav strip */
+        .mobile-nav {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            border-top: 1px solid var(--hairline);
+            padding: 0.45rem 1.25rem;
+            background-color: var(--bg-card);
+        }
+
+        .mobile-nav .nav-link {
+            white-space: nowrap;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-paper);
+            border-radius: var(--radius);
+        }
+
+        @media (min-width: 900px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        /* =====================================================================
+           SECTION CHROME & TYPOGRAPHY
+        ===================================================================== */
+        .section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        @media (min-width: 900px) {
+            .section {
+                padding: 4.5rem 0;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        @media (min-width: 768px) {
+            .section-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .section-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--signal);
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: var(--ink-primary);
+        }
+
+        .section-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-slate);
+            letter-spacing: 0.04em;
+        }
+
+        /* =====================================================================
+           HERO & HARDWARE NAMEPLATE
+        ===================================================================== */
+        .hero-section {
+            padding: 3rem 0 3.5rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        @media (min-width: 960px) {
+            .hero-section {
+                padding: 4.5rem 0 4.5rem;
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+                gap: 3rem;
+            }
+        }
+
+        .hero-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--signal);
+            margin-bottom: 1rem;
+        }
+
+        .hero-name {
+            font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.03;
+            color: var(--ink-primary);
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+            font-weight: 500;
+            color: var(--ink-slate);
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-bio {
+            font-size: 1rem;
+            line-height: 1.68;
+            color: var(--ink-primary);
+            max-width: 64ch;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.3rem;
+            background-color: var(--ink-primary);
+            color: var(--bg-paper);
+            border: 1px solid var(--ink-primary);
+            border-radius: var(--radius);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--signal);
+            border-color: var(--signal);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.3rem;
+            background-color: var(--bg-card);
+            color: var(--ink-primary);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ink-primary);
+            background-color: var(--bg-surface);
+        }
+
+        .hero-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+        }
+
+        /* Hardware Nameplate Table */
+        .nameplate {
+            background-color: var(--bg-card);
+            border: 1px solid var(--hairline);
+            border-radius: var(--radius);
+        }
+
+        .nameplate-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 1rem;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .nameplate-tag {
+            color: var(--signal);
+        }
+
+        .nameplate-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .nameplate-table tr {
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .nameplate-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .nameplate-table th,
+        .nameplate-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            font-size: 0.86rem;
+        }
+
+        .nameplate-table th {
+            width: 34%;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            border-right: 1px solid var(--hairline);
+            background-color: rgba(236, 234, 227, 0.35);
+        }
+
+        .nameplate-table td {
+            color: var(--ink-primary);
+            font-weight: 500;
+        }
+
+        /* =====================================================================
+           FILTER BAR & ENGINEERING PROJECT LEDGER
+        ===================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            color: var(--ink-slate);
+            border-radius: var(--radius);
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--ink-primary);
+            color: var(--ink-primary);
+        }
+
+        .filter-btn.active {
+            background-color: var(--ink-primary);
+            border-color: var(--ink-primary);
+            color: var(--bg-paper);
+        }
+
+        .ledger-wrap {
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .ledger-head {
+            display: none;
+            grid-template-columns: 92px 150px minmax(0, 1.5fr) 120px 135px;
+            gap: 1rem;
+            padding: 0.7rem 1.25rem;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+        }
+
+        @media (min-width: 900px) {
+            .ledger-head {
+                display: grid;
+            }
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+            width: 100%;
+            text-align: left;
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            transition: background-color 0.15s ease;
+        }
+
+        .project-row:last-child {
+            border-bottom: none;
+        }
+
+        .project-row:hover {
+            background-color: var(--bg-surface);
+        }
+
+        @media (min-width: 900px) {
+            .project-row {
+                grid-template-columns: 92px 150px minmax(0, 1.5fr) 120px 135px;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+
+        .prj-id {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--ink-slate);
+            letter-spacing: 0.05em;
+        }
+
+        .prj-cat {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+        }
+
+        .prj-main-title {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .prj-main-sub {
+            font-size: 0.86rem;
+            color: var(--ink-slate);
+            line-height: 1.45;
+        }
+
+        .prj-year {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-slate);
+        }
+
+        .prj-status-col {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .prj-status-col {
+                justify-content: flex-end;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 0.22rem 0.5rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            border-radius: var(--radius);
+            white-space: nowrap;
+        }
+
+        .badge-signal {
+            border-color: var(--signal);
+            color: var(--signal);
+            background-color: var(--signal-soft);
+        }
+
+        .row-arrow {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--ink-slate);
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .project-row:hover .row-arrow {
+            color: var(--signal);
+            transform: translateX(3px);
+        }
+
+        .row-mobile-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 900px) {
+            .row-mobile-top {
+                display: contents;
+            }
+        }
+
+        /* =====================================================================
+           EXPERIENCE & LEADERSHIP LEDGER
+        ===================================================================== */
+        .exp-list {
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .exp-item {
+            border-bottom: 1px solid var(--hairline);
+            padding: 1.5rem 1.25rem;
+        }
+
+        .exp-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 900px) {
+            .exp-grid {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .exp-meta-id {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--signal);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.35rem;
+        }
+
+        .exp-period {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-primary);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-location {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-slate);
+        }
+
+        .exp-org {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .exp-role {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-slate);
+            margin-bottom: 0.8rem;
+        }
+
+        .exp-summary {
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+            line-height: 1.6;
+            margin-bottom: 0.9rem;
+            max-width: 78ch;
+        }
+
+        .exp-bullets {
+            display: grid;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-bullets li {
+            position: relative;
+            padding-left: 1rem;
+            font-size: 0.88rem;
+            color: var(--ink-slate);
+            line-height: 1.5;
+        }
+
+        .exp-bullets li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--signal);
+            font-family: var(--font-mono);
+        }
+
+        .exp-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .exp-photo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 0.48rem 0.85rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            border-radius: var(--radius);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .exp-photo-btn:hover,
+        .exp-photo-btn.open {
+            border-color: var(--ink-primary);
+            background-color: var(--bg-surface);
+        }
+
+        .exp-ext-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.48rem 0.75rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            color: var(--ink-slate);
+            border-radius: var(--radius);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .exp-ext-link:hover {
+            color: var(--signal);
+            border-color: var(--signal);
+        }
+
+        .exp-gallery-strip {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed var(--hairline);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (min-width: 700px) {
+            .exp-gallery-strip {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .exp-gallery-strip[hidden] {
+            display: none;
+        }
+
+        /* =====================================================================
+           DRAFTING PHOTO FRAMES & PLACEHOLDERS
+        ===================================================================== */
+        .media-card {
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-paper);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .media-frame {
+            position: relative;
+            width: 100%;
+            background-color: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .ratio-16x9 {
+            aspect-ratio: 16 / 9;
+        }
+
+        .ratio-4x3 {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media-img-btn {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .media-img-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s ease;
+        }
+
+        .media-img-btn:hover img {
+            transform: scale(1.02);
+        }
+
+        .media-zoom-tag {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.45rem;
+            background-color: rgba(17, 17, 17, 0.84);
+            color: #F4F3EE;
+            border-radius: var(--radius);
+        }
+
+        .draft-placeholder {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.1rem;
+            background-image:
+                linear-gradient(to right, rgba(216, 213, 204, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(216, 213, 204, 0.35) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .tick {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            pointer-events: none;
+        }
+        .tick-tl { top: 7px; left: 7px; border-top: 1px solid var(--ink-primary); border-left: 1px solid var(--ink-primary); }
+        .tick-tr { top: 7px; right: 7px; border-top: 1px solid var(--ink-primary); border-right: 1px solid var(--ink-primary); }
+        .tick-bl { bottom: 7px; left: 7px; border-bottom: 1px solid var(--ink-primary); border-left: 1px solid var(--ink-primary); }
+        .tick-br { bottom: 7px; right: 7px; border-bottom: 1px solid var(--ink-primary); border-right: 1px solid var(--ink-primary); }
+
+        .draft-slot-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--signal);
+            margin-bottom: 0.3rem;
+        }
+
+        .draft-hint {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-slate);
+            background-color: var(--bg-card);
+            border: 1px solid var(--hairline);
+            padding: 0.2rem 0.45rem;
+            border-radius: var(--radius);
+            word-break: break-all;
+        }
+
+        .media-caption {
+            padding: 0.55rem 0.7rem;
+            border-top: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-slate);
+            background-color: var(--bg-card);
+        }
+
+        /* =====================================================================
+           4-COLUMN CAPABILITIES MATRIX
+        ===================================================================== */
+        .cap-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        @media (min-width: 640px) {
+            .cap-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1080px) {
+            .cap-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .cap-col {
+            padding: 1.4rem 1.25rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        @media (min-width: 640px) {
+            .cap-col {
+                border-right: 1px solid var(--hairline);
+            }
+        }
+
+        .cap-index {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--signal);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.35rem;
+        }
+
+        .cap-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .cap-list {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .cap-list li {
+            font-size: 0.87rem;
+            color: var(--ink-slate);
+            padding-left: 0.85rem;
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .cap-list li::before {
+            content: "+";
+            position: absolute;
+            left: 0;
+            font-family: var(--font-mono);
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           CONTACT BLOCK & FOOTER
+        ===================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 860px) {
+            .contact-grid {
+                grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            }
+        }
+
+        .contact-box {
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .contact-row:last-child {
+            border-bottom: none;
+        }
+
+        .contact-label {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-val {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.55rem 0.95rem;
+            border: 1px solid var(--ink-primary);
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            border-radius: var(--radius);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--ink-primary);
+            color: var(--bg-paper);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .ext-row-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.25rem;
+            border-bottom: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ext-row-link:last-child {
+            border-bottom: none;
+        }
+
+        .ext-row-link:hover {
+            background-color: var(--bg-surface);
+            color: var(--signal);
+        }
+
+        .site-footer {
+            padding: 1.75rem 0 2.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-slate);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        /* =====================================================================
+           SLIDE-OVER TECHNICAL SPECIFICATION DRAWER
+        ===================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background-color: rgba(17, 17, 17, 0.55);
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .drawer-backdrop.open {
+            display: flex;
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 760px;
+            height: 100%;
+            background-color: var(--bg-paper);
+            border-left: 1px solid var(--hairline);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.95rem 1.4rem;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--hairline);
+            flex-shrink: 0;
+        }
+
+        .drawer-code {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--signal);
+        }
+
+        .drawer-close {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 0.45rem 0.8rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .drawer-close:hover {
+            border-color: var(--ink-primary);
+            background-color: var(--ink-primary);
+            color: var(--bg-paper);
+        }
+
+        .drawer-body {
+            padding: 1.5rem 1.4rem 2.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .drawer-title {
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.45rem;
+        }
+
+        .drawer-role {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-slate);
+            margin-bottom: 1.25rem;
+        }
+
+        .drawer-summary {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--ink-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .drawer-metrics {
+            display: grid;
+            grid-template-columns: 1fr;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            margin-bottom: 1.6rem;
+        }
+
+        @media (min-width: 560px) {
+            .drawer-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .metric-cell {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--hairline);
+            border-right: 1px solid var(--hairline);
+        }
+
+        .metric-label {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-val {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .drawer-subhead {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            padding-bottom: 0.45rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .drawer-list {
+            display: grid;
+            gap: 0.55rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .drawer-list li {
+            position: relative;
+            padding-left: 1.05rem;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--ink-primary);
+        }
+
+        .drawer-list li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--signal);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .tool-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 0.28rem 0.55rem;
+            border: 1px solid var(--hairline);
+            background-color: var(--bg-card);
+            color: var(--ink-primary);
+            border-radius: var(--radius);
+        }
+
+        .drawer-gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .drawer-gallery-sub {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (min-width: 560px) {
+            .drawer-gallery-sub {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* =====================================================================
+           FULL-SCREEN DARK LIGHTBOX
+        ===================================================================== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background-color: rgba(12, 12, 12, 0.95);
+            color: #F4F3EE;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .lightbox-btn {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid rgba(244, 243, 238, 0.35);
+            color: #F4F3EE;
+            border-radius: var(--radius);
+        }
+
+        .lightbox-btn:hover {
+            background-color: var(--signal);
+            border-color: var(--signal);
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0;
+            min-height: 0;
+        }
+
+        .lightbox-stage img {
+            max-height: 75vh;
+            max-width: 100%;
+            object-fit: contain;
+            border: 1px solid rgba(244, 243, 238, 0.2);
+        }
+
+        .lightbox-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            border-top: 1px solid rgba(244, 243, 238, 0.2);
+            padding-top: 0.85rem;
+        }
+
+        .lightbox-caption {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #D8D5CC;
+        }
+
+        .lightbox-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* =====================================================================
+           COPY FEEDBACK TOAST
+        ===================================================================== */
+        .toast {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 90;
+            background-color: var(--ink-primary);
+            color: var(--bg-paper);
+            border-left: 3px solid var(--signal);
+            padding: 0.75rem 1.1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border-radius: var(--radius);
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .toast.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- =====================================================================
+         1. STICKY TOP UTILITY BAR
+    ===================================================================== -->
+    <header class="top-bar">
+        <div class="container">
+            <div class="top-bar-inner">
+                <div class="brand-group">
+                    <a href="#top" class="brand-wordmark">SALMAN RAVY // MTE</a>
+                    <span class="bar-divider" aria-hidden="true">|</span>
+                    <div class="live-clock tabular" aria-label="Istanbul local time">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="istanbul-clock">IST --:--:-- UTC+3</span>
+                    </div>
+                </div>
+
+                <div class="top-controls">
+                    <nav class="nav-links" aria-label="Primary Navigation">
+                        <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
+                        <a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a>
+                        <a href="#capabilities" class="nav-link" data-i18n="navCapabilities">Capabilities</a>
+                        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+                    </nav>
+
+                    <div class="lang-switch" role="group" aria-label="Language switcher">
+                        <button type="button" id="btn-lang-en" class="lang-btn active" aria-pressed="true">EN</button>
+                        <button type="button" id="btn-lang-tr" class="lang-btn" aria-pressed="false">TR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
+            <a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a>
+            <a href="#capabilities" class="nav-link" data-i18n="navCapabilities">Capabilities</a>
+            <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             2. ASYMMETRIC HERO + HARDWARE NAMEPLATE
+        ================================================================= -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <p class="hero-kicker" data-i18n="heroKicker">MECHATRONICS ENGINEERING // KADIR HAS UNIVERSITY, ISTANBUL</p>
+                        <h1 class="hero-name">Salman Ravy</h1>
+                        <p class="hero-subtitle" data-i18n="heroSubtitle">Mechatronics Engineering — Istanbul, Türkiye</p>
+                        <p class="hero-bio" data-i18n="heroBio">
+                            Mechatronics Engineering student at Kadir Has University (2023–2027) building flight-ready UAV airframes, autonomous mobile robots, EV and fuel-cell energy systems, and glass-fiber composite structures — bridging SolidWorks CAD and hands-on fabrication with MATLAB/Simulink validation. TEKNOFEST 2025 Savaşan İHA Finalist with Team UFK.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn-primary" data-i18n="ctaProjects">INSPECT PROJECTS ↓</a>
+                            <a href="#contact" class="btn-secondary" data-i18n="ctaContact">DIRECT CONTACT</a>
+                        </div>
+                        <div class="hero-strip">
+                            <span data-i18n="heroStripLeft">TEKNOFEST 2025 FINALIST · TEAM UFK</span>
+                            <span data-i18n="heroStripRight">CAD · UAV AIRFRAMES · ROBOTICS · SIMULATION</span>
+                        </div>
+                    </div>
+
+                    <aside class="nameplate" aria-label="Engineering Specification Nameplate">
+                        <div class="nameplate-head">
+                            <span data-i18n="plateTitle">HARDWARE NAMEPLATE</span>
+                            <span class="nameplate-tag">REV 2026.11</span>
+                        </div>
+                        <table class="nameplate-table">
+                            <tbody>
+                                <tr>
+                                    <th data-i18n="plateLocLabel">LOCATION</th>
+                                    <td data-i18n="plateLocVal">Istanbul, Türkiye</td>
+                                </tr>
+                                <tr>
+                                    <th data-i18n="plateInstLabel">INSTITUTION</th>
+                                    <td data-i18n="plateInstVal">Kadir Has University — B.Sc. Mechatronics Eng. (2023–2027)</td>
+                                </tr>
+                                <tr>
+                                    <th data-i18n="plateStatusLabel">ACTIVE STATUS</th>
+                                    <td data-i18n="plateStatusVal">3 Active Fall 2026 Builds</td>
+                                </tr>
+                                <tr>
+                                    <th data-i18n="plateLangLabel">LANGUAGES</th>
+                                    <td>EN / TR / AR</td>
+                                </tr>
+                                <tr>
+                                    <th data-i18n="plateCertLabel">LICENSES &amp; CERTS</th>
+                                    <td data-i18n="plateCertVal">KEGM Class B Amateur Radio, First Aid (TİF / Kızılay), PADI Open Water, Class B/B1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. FILTERABLE ENGINEERING PROJECT LEDGER (8 PROJECTS)
+        ================================================================= -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-kicker" data-i18n="prjKicker">SECTION 01 // ENGINEERING LEDGER</p>
+                        <h2 class="section-title" data-i18n="prjTitle">Projects &amp; Technical Builds</h2>
+                    </div>
+                    <p class="section-meta" data-i18n="prjHint">SELECT ANY ROW TO OPEN FULL SPEC DRAWER &amp; PHOTOS</p>
+                </div>
+
+                <!-- Filter Tabs (populated & updated dynamically with live counts) -->
+                <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-category="ALL">ALL [08]</button>
+                    <button type="button" class="filter-btn" data-category="UAV / AERO">UAV / AERO [03]</button>
+                    <button type="button" class="filter-btn" data-category="ROBOTICS & SIM">ROBOTICS &amp; SIM [03]</button>
+                    <button type="button" class="filter-btn" data-category="MATERIALS / MFG">MATERIALS / MFG [01]</button>
+                    <button type="button" class="filter-btn" data-category="RF / RADIO">RF / RADIO [01]</button>
+                </div>
+
+                <!-- Ledger Table -->
+                <div class="ledger-wrap">
+                    <div class="ledger-head" aria-hidden="true">
+                        <span data-i18n="colCode">CODE</span>
+                        <span data-i18n="colCat">DISCIPLINE</span>
+                        <span data-i18n="colDesc">PROJECT / SCOPE</span>
+                        <span data-i18n="colYear">PERIOD</span>
+                        <span style="text-align: right;" data-i18n="colStatus">STATUS</span>
+                    </div>
+                    <div id="project-ledger">
+                        <!-- Rendered dynamically on load; static noscript fallback below -->
+                        <noscript>
+                            <div class="project-row">
+                                <span class="prj-id">PRJ-01</span>
+                                <span class="prj-cat">UAV / AERO</span>
+                                <div>
+                                    <div class="prj-main-title">TEKNOFEST 2025 — Savaşan İHA (Team UFK)</div>
+                                    <div class="prj-main-sub">Mechanic — SolidWorks 3D modeling, structural optimization, CNC/laser fabrication and assembly for TEKNOFEST 2025 Finals.</div>
+                                </div>
+                                <span class="prj-year">2024–2025</span>
+                                <span class="badge badge-signal">FINALIST</span>
+                            </div>
+                        </noscript>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. EXPERIENCE & LEADERSHIP LEDGER (4 ENTRIES)
+        ================================================================= -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-kicker" data-i18n="expKicker">SECTION 02 // FIELD &amp; LAB RECORD</p>
+                        <h2 class="section-title" data-i18n="expTitle">Experience &amp; Leadership</h2>
+                    </div>
+                    <p class="section-meta" data-i18n="expHint">INDUSTRY · ACADEMIC RESEARCH · SECRETARIAT · SCOUTING</p>
+                </div>
+
+                <div id="experience-list" class="exp-list"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. 4-COLUMN CAPABILITIES MATRIX
+        ================================================================= -->
+        <section id="capabilities" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-kicker" data-i18n="capKicker">SECTION 03 // TECHNICAL MATRIX</p>
+                        <h2 class="section-title" data-i18n="capTitle">Capabilities &amp; Tooling</h2>
+                    </div>
+                    <p class="section-meta" data-i18n="capHint">DESIGN · SIMULATION · HARDWARE · FIELD OPERATIONS</p>
+                </div>
+
+                <div id="capabilities-grid" class="cap-grid"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. CONTACT BLOCK
+        ================================================================= -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-kicker" data-i18n="contactKicker">SECTION 04 // DIRECT CHANNELS</p>
+                        <h2 class="section-title" data-i18n="contactTitle">Contact &amp; Links</h2>
+                    </div>
+                    <p class="section-meta" data-i18n="contactHint">ISTANBUL, TR · OPEN TO ENGINEERING INTERNSHIPS &amp; COLLABORATION</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-box">
+                        <div class="contact-row">
+                            <div>
+                                <div class="contact-label" data-i18n="emailLabel">EMAIL ADDRESS</div>
+                                <div class="contact-val">se.ravvy@gmail.com</div>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="se.ravvy@gmail.com" data-i18n="copyBtn">COPY</button>
+                        </div>
+                        <div class="contact-row">
+                            <div>
+                                <div class="contact-label" data-i18n="phoneLabel">PHONE / WHATSAPP</div>
+                                <div class="contact-val tabular">+90 541 101 00 94</div>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="+90 541 101 00 94" data-i18n="copyBtn">COPY</button>
+                        </div>
+                    </div>
+
+                    <div class="links-grid">
+                        <a href="#" class="ext-row-link">
+                            <span>GITHUB</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#" class="ext-row-link">
+                            <span>LINKEDIN</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=8jFKJZIkRjM&t=12s" target="_blank" rel="noopener noreferrer" class="ext-row-link">
+                            <span data-i18n="ytLinkLabel">TEKNOFEST YOUTUBE VIDEO</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span>SALMAN RAVY // MECHATRONICS ENGINEERING</span>
+                <span data-i18n="footerRight">ISTANBUL, TÜRKİYE · BUILT WITH VANILLA HTML / CSS / JS</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SLIDE-OVER TECHNICAL SPECIFICATION DRAWER
+    ===================================================================== -->
+    <div id="spec-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <span id="drawer-code" class="drawer-code">PRJ-01 // SPEC SHEET</span>
+                <button type="button" id="drawer-close-btn" class="drawer-close" data-i18n="closeBtn">CLOSE [ESC]</button>
+            </div>
+            <div id="drawer-body" class="drawer-body"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FULL-SCREEN DARK LIGHTBOX
+    ===================================================================== -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-top">
+            <span id="lightbox-counter">01 / 03</span>
+            <button type="button" id="lightbox-close" class="lightbox-btn" data-i18n="closeBtn">CLOSE [ESC]</button>
+        </div>
+        <div class="lightbox-stage">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox-bottom">
+            <span id="lightbox-caption" class="lightbox-caption"></span>
+            <div class="lightbox-nav">
+                <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n="prevBtn">← PREV</button>
+                <button type="button" id="lightbox-next" class="lightbox-btn" data-i18n="nextBtn">NEXT →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COPY FEEDBACK TOAST -->
+    <div id="copy-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =====================================================================
+           CENTRALIZED PHOTO & MEDIA CONFIGURATION
+           ---------------------------------------------------------------------
+           How to add your photos:
+           1. Create an "images" folder next to index.html.
+           2. Place your .jpg / .png / .webp files inside it.
+           3. Fill in the "src" property below (e.g. src: "images/ufk-uav-01.jpg").
+           Empty "src" strings automatically display clean Swiss drafting frames.
+        ===================================================================== */
+        var MEDIA_CONFIG = {
+            "PRJ-01": [
+                { src: "", hint: "images/ufk-savasan-iha-01.jpg", en: "FIG 01 — TEKNOFEST 2025 SAVAŞAN İHA AIRFRAME ASSEMBLY", tr: "ŞEKİL 01 — TEKNOFEST 2025 SAVAŞAN İHA GÖVDE MONTAJI" },
+                { src: "", hint: "images/ufk-savasan-iha-02.jpg", en: "FIG 02 — SOLIDWORKS STRUCTURAL CAD & WEIGHT OPTIMIZATION", tr: "ŞEKİL 02 — SOLIDWORKS YAPISAL CAD VE AĞIRLIK OPTİMİZASYONU" },
+                { src: "", hint: "images/ufk-savasan-iha-03.jpg", en: "FIG 03 — FINALS FLIGHT LINE & TEAM UFK MECHANICAL PREP", tr: "ŞEKİL 03 — FİNAL UÇUŞ HATTI VE UFK TAKIMI MEKANİK HAZIRLIK" }
+            ],
+            "PRJ-02": [
+                { src: "", hint: "images/ufk-tricopter-vtol-01.jpg", en: "FIG 01 — TRI-COPTER FIXED-WING VTOL FULL CAD MODEL", tr: "ŞEKİL 01 — TRİ-KOPTER SABİT KANATLI VTOL TAM CAD MODELİ" },
+                { src: "", hint: "images/ufk-tricopter-vtol-02.jpg", en: "FIG 02 — PROPULSION & TILT MECHANISM INTEGRATION", tr: "ŞEKİL 02 — İTKİ VE TİLT MEKANİZMASI ENTEGRASYONU" },
+                { src: "", hint: "images/ufk-tricopter-vtol-03.jpg", en: "FIG 03 — WORKSHOP FABRICATION & AIRFRAME BUILD", tr: "ŞEKİL 03 — ATÖLYE ÜRETİMİ VE GÖVDE MONTAJI" }
+            ],
+            "PRJ-03": [
+                { src: "", hint: "images/capstone-quadplane-01.jpg", en: "FIG 01 — LIFT-PLUS-CRUISE QUAD-PLANE SIZING LAYOUT", tr: "ŞEKİL 01 — LIFT-PLUS-CRUISE QUAD-PLANE BOYUTLANDIRMA PLANI" },
+                { src: "", hint: "images/capstone-quadplane-02.jpg", en: "FIG 02 — RADIO RELAY & BIOMEDICAL PAYLOAD BAY CAD", tr: "ŞEKİL 02 — TELSİZ RÖLE VE BİYOMEDİKAL FAYDALI YÜK BÖLMESİ" },
+                { src: "", hint: "images/capstone-quadplane-03.jpg", en: "FIG 03 — STRUCTURAL MATERIAL & WING LOADING STUDY", tr: "ŞEKİL 03 — YAPISAL MALZEME VE KANAT YÜKLEME ANALİZİ" }
+            ],
+            "PRJ-04": [
+                { src: "", hint: "images/mte403-robot-01.jpg", en: "FIG 01 — TWO-WHEELED DIFFERENTIAL-DRIVE ROBOT PLATFORM", tr: "ŞEKİL 01 — İKİ TEKERLEKLİ DİFERANSİYEL SÜRÜŞLÜ ROBOT PLATFORMU" },
+                { src: "", hint: "images/mte403-robot-02.jpg", en: "FIG 02 — ARDUINO NANO, TB6612FNG & SENSOR WIRING", tr: "ŞEKİL 02 — ARDUINO NANO, TB6612FNG VE SENSÖR BAĞLANTILARI" },
+                { src: "", hint: "images/mte403-robot-03.jpg", en: "FIG 03 — SIMULINK KINEMATIC MODEL & T-01..T-06 TEST RUNS", tr: "ŞEKİL 03 — SIMULINK KİNEMATİK MODEL VE T-01..T-06 TESTLERİ" }
+            ],
+            "PRJ-05": [
+                { src: "", hint: "images/ev-bus-battery-01.jpg", en: "FIG 01 — 250S2P LIQUID-COOLED SIMSCAPE PACK ARCHITECTURE", tr: "ŞEKİL 01 — 250S2P SIVI SOĞUTMALI SIMSCAPE BATARYA MİMARİSİ" },
+                { src: "", hint: "images/ev-bus-battery-02.jpg", en: "FIG 02 — THERMAL BEHAVIOR OVER SIMULATED DRIVE CYCLES", tr: "ŞEKİL 02 — SÜRÜŞ ÇEVRİMLERİNDE ISIL DAVRANIŞ GRAFİKLERİ" },
+                { src: "", hint: "images/ev-bus-battery-03.jpg", en: "FIG 03 — STATE-OF-CHARGE (SOC) & VOLTAGE DISCHARGE CURVES", tr: "ŞEKİL 03 — ŞARJ DURUMU (SOC) VE GERİLİM DEŞARJ EĞRİLERİ" }
+            ],
+            "PRJ-06": [
+                { src: "", hint: "images/pem-fuel-cell-01.jpg", en: "FIG 01 — 354-CELL 115 KW PEM STACK SOLIDWORKS ASSEMBLY", tr: "ŞEKİL 01 — 354 HÜCRELİ 115 KW PEM YIĞINI SOLIDWORKS MONTAJI" },
+                { src: "", hint: "images/pem-fuel-cell-02.jpg", en: "FIG 02 — PARALLEL SERPENTINE BIPOLAR PLATE & MEA DETAIL", tr: "ŞEKİL 02 — PARALEL SERPANTİN BİPOLAR PLAKA VE MEA DETAYI" },
+                { src: "", hint: "images/pem-fuel-cell-03.jpg", en: "FIG 03 — 700-BAR H2 TANK & SUPERCHARGER SYSTEM LAYOUT", tr: "ŞEKİL 03 — 700 BAR H2 TANKI VE SÜPERŞARJ SİSTEM YERLEŞİMİ" }
+            ],
+            "PRJ-07": [
+                { src: "", hint: "images/fens203-gfrp-01.jpg", en: "FIG 01 — 450 G/M2 GLASS FIBER MAT PLY PREPARATION", tr: "ŞEKİL 01 — 450 G/M2 CAM ELYAF KEÇE KATMAN HAZIRLIĞI" },
+                { src: "", hint: "images/fens203-gfrp-02.jpg", en: "FIG 02 — ERA 4000 EPOXY HAND LAYUP & ROLLER WET-OUT", tr: "ŞEKİL 02 — ERA 4000 EPOKSİ EL YATIRMASI VE RULO İŞLEMİ" },
+                { src: "", hint: "images/fens203-gfrp-03.jpg", en: "FIG 03 — CURED 200X200 MM PLATE & VOID / DENSITY CHECK", tr: "ŞEKİL 03 — KÜRLENMİŞ 200X200 MM PLAKA VE YOĞUNLUK ANALİZİ" }
+            ],
+            "PRJ-08": [
+                { src: "", hint: "images/uhf-dmr-01.jpg", en: "FIG 01 — HOMEMADE 439.200 MHZ PVC FLOWER POT & YAGI", tr: "ŞEKİL 01 — EL YAPIMI 439.200 MHZ PVC FLOWER POT VE YAGI" },
+                { src: "", hint: "images/uhf-dmr-02.jpg", en: "FIG 02 — MMDVM PI-STAR HOTSPOT & TYT MD-390 DMR RIG", tr: "ŞEKİL 02 — MMDVM PI-STAR HOTSPOT VE TYT MD-390 DMR TELSİZ" },
+                { src: "", hint: "images/uhf-dmr-03.jpg", en: "FIG 03 — JOTA-JOTI & TGTIF SCOUTING RADIO OPERATIONS", tr: "ŞEKİL 03 — JOTA-JOTI VE TGTIF İZCİLİK TELSİZ HABERLEŞMESİ" }
+            ],
+            "EXP-01": [
+                { src: "", hint: "images/act-otomotiv-01.jpg", en: "FIG 01 — SOLIDWORKS WELDMENT & SHEET METAL CAD WORK", tr: "ŞEKİL 01 — SOLIDWORKS PROFİL VE SAC METAL CAD ÇALIŞMALARI" },
+                { src: "", hint: "images/act-otomotiv-02.jpg", en: "FIG 02 — ROBOTIC WELDING FIXTURE ASSEMBLY FLOOR", tr: "ŞEKİL 02 — ROBOTİK KAYNAK FİKSTÜRÜ MONTAJ SAHASI" },
+                { src: "", hint: "images/act-otomotiv-03.jpg", en: "FIG 03 — CNC OPERATIONS & CMM QUALITY INSPECTION", tr: "ŞEKİL 03 — CNC OPERASYONLARI VE CMM KALİTE KONTROL" }
+            ],
+            "EXP-02": [
+                { src: "", hint: "images/sabanci-mrl-01.jpg", en: "FIG 01 — SABANCI UNIVERSITY MANUFACTURING RESEARCH LAB", tr: "ŞEKİL 01 — SABANCI ÜNİVERSİTESİ ÜRETİM ARAŞTIRMA LABORATUVARI" },
+                { src: "", hint: "images/sabanci-mrl-02.jpg", en: "FIG 02 — STABILITY LOBE DIAGRAM & CHATTER ANALYSIS", tr: "ŞEKİL 02 — KARARLILIK LOB DİYAGRAMI VE TİTREŞİM ANALİZİ" },
+                { src: "", hint: "images/sabanci-mrl-03.jpg", en: "FIG 03 — MATLAB NLS MODAL PARAMETER VALIDATION", tr: "ŞEKİL 03 — MATLAB NLS MODAL PARAMETRE DOĞRULAMASI" }
+            ],
+            "EXP-03": [
+                { src: "", hint: "images/mun-01.jpg", en: "FIG 01 — SECRETARY-GENERAL & DSG SECRETARIAT SESSIONS", tr: "ŞEKİL 01 — GENEL SEKRETER VE DSG SEKRETARYA OTURUMLARI" },
+                { src: "", hint: "images/mun-02.jpg", en: "FIG 02 — COMMITTEE CHAIRING ACROSS 25+ CONFERENCES", tr: "ŞEKİL 02 — 25+ KONFERANSTA KOMİTE BAŞKANLIĞI GÖREVLERİ" },
+                { src: "", hint: "images/mun-03.jpg", en: "FIG 03 — HASMUN 2026 & HASTRAIN 2026 ACADEMIC TEAM", tr: "ŞEKİL 03 — HASMUN 2026 VE HASTRAIN 2026 AKADEMİK EKİBİ" }
+            ],
+            "EXP-04": [
+                { src: "", hint: "images/scouting-01.jpg", en: "FIG 01 — TİF & ÜMMET İZCİ KULÜBÜ YOUTH FIELD TRAINING", tr: "ŞEKİL 01 — TİF VE ÜMMET İZCİ KULÜBÜ SAHA EĞİTİMLERİ" },
+                { src: "", hint: "images/scouting-02.jpg", en: "FIG 02 — CIPHER ORIENTEERING & OUTDOOR LEADERSHIP", tr: "ŞEKİL 02 — ŞİFRELİ ORYANTİRİNG VE DOĞA LİDERLİĞİ" },
+                { src: "", hint: "images/scouting-03.jpg", en: "FIG 03 — JOTA-JOTI AMATEUR RADIO SCOUTING STATION", tr: "ŞEKİL 03 — JOTA-JOTI AMATÖR TELSİZ İZCİLİK İSTASYONU" }
+            ]
+        };
+
+        (function () {
+            "use strict";
+
+            /* =================================================================
+               UI DICTIONARY (ENGLISH & ACCURATE TECHNICAL TURKISH)
+            ================================================================= */
+            var UI = {
+                en: {
+                    pageTitle: "Salman Ravy — Mechatronics Engineering Portfolio",
+                    navProjects: "Projects",
+                    navExperience: "Experience",
+                    navCapabilities: "Capabilities",
+                    navContact: "Contact",
+
+                    heroKicker: "MECHATRONICS ENGINEERING // KADIR HAS UNIVERSITY, ISTANBUL",
+                    heroSubtitle: "Mechatronics Engineering — Istanbul, Türkiye",
+                    heroBio: "Mechatronics Engineering student at Kadir Has University (2023–2027) building flight-ready UAV airframes, autonomous mobile robots, EV and fuel-cell energy systems, and glass-fiber composite structures — bridging SolidWorks CAD and hands-on fabrication with MATLAB/Simulink validation. TEKNOFEST 2025 Savaşan İHA Finalist with Team UFK.",
+                    ctaProjects: "INSPECT PROJECTS ↓",
+                    ctaContact: "DIRECT CONTACT",
+                    heroStripLeft: "TEKNOFEST 2025 FINALIST · TEAM UFK",
+                    heroStripRight: "CAD · UAV AIRFRAMES · ROBOTICS · SIMULATION",
+
+                    plateTitle: "HARDWARE NAMEPLATE",
+                    plateLocLabel: "LOCATION",
+                    plateLocVal: "Istanbul, Türkiye",
+                    plateInstLabel: "INSTITUTION",
+                    plateInstVal: "Kadir Has University — B.Sc. Mechatronics Eng. (2023–2027)",
+                    plateStatusLabel: "ACTIVE STATUS",
+                    plateStatusVal: "3 Active Fall 2026 Builds",
+                    plateLangLabel: "LANGUAGES",
+                    plateCertLabel: "LICENSES & CERTS",
+                    plateCertVal: "KEGM Class B Amateur Radio, First Aid (TİF / Kızılay), PADI Open Water, Class B/B1",
+
+                    prjKicker: "SECTION 01 // ENGINEERING LEDGER",
+                    prjTitle: "Projects & Technical Builds",
+                    prjHint: "SELECT ANY ROW TO OPEN FULL SPEC DRAWER & PHOTOS",
+                    colCode: "CODE",
+                    colCat: "DISCIPLINE",
+                    colDesc: "PROJECT / SCOPE",
+                    colYear: "PERIOD",
+                    colStatus: "STATUS",
+
+                    expKicker: "SECTION 02 // FIELD & LAB RECORD",
+                    expTitle: "Experience & Leadership",
+                    expHint: "INDUSTRY · ACADEMIC RESEARCH · SECRETARIAT · SCOUTING",
+                    viewPhotos: "VIEW PHOTOS [03]",
+                    hidePhotos: "HIDE PHOTOS [03]",
+
+                    capKicker: "SECTION 03 // TECHNICAL MATRIX",
+                    capTitle: "Capabilities & Tooling",
+                    capHint: "DESIGN · SIMULATION · HARDWARE · FIELD OPERATIONS",
+
+                    contactKicker: "SECTION 04 // DIRECT CHANNELS",
+                    contactTitle: "Contact & Links",
+                    contactHint: "ISTANBUL, TR · OPEN TO ENGINEERING INTERNSHIPS & COLLABORATION",
+                    emailLabel: "EMAIL ADDRESS",
+                    phoneLabel: "PHONE / WHATSAPP",
+                    copyBtn: "COPY",
+                    ytLinkLabel: "TEKNOFEST YOUTUBE VIDEO",
+                    footerRight: "ISTANBUL, TÜRKİYE · BUILT WITH VANILLA HTML / CSS / JS",
+
+                    closeBtn: "CLOSE [ESC]",
+                    prevBtn: "← PREV",
+                    nextBtn: "NEXT →",
+                    specSheetTag: "SPEC SHEET",
+                    deliverablesHead: "KEY DELIVERABLES & ENGINEERING WORK",
+                    toolsHead: "TOOLS, HARDWARE & STACK",
+                    galleryHead: "PHOTO DOCUMENTATION & MEDIA SLOTS",
+                    placeholderSlot: "PHOTO SLOT — READY FOR MEDIA",
+                    zoomTag: "ZOOM ↗",
+                    watchVideo: "WATCH TEKNOFEST VIDEO ↗",
+                    copiedPrefix: "COPIED TO CLIPBOARD: ",
+                    copyFail: "SELECT AND COPY MANUALLY: "
+                },
+                tr: {
+                    pageTitle: "Salman Ravy — Mekatronik Mühendisliği Portfolyosu",
+                    navProjects: "Projeler",
+                    navExperience: "Deneyim",
+                    navCapabilities: "Yetkinlikler",
+                    navContact: "İletişim",
+
+                    heroKicker: "MEKATRONİK MÜHENDİSLİĞİ // KADİR HAS ÜNİVERSİTESİ, İSTANBUL",
+                    heroSubtitle: "Mekatronik Mühendisliği — İstanbul, Türkiye",
+                    heroBio: "Kadir Has Üniversitesi Mekatronik Mühendisliği öğrencisi (2023–2027). SolidWorks CAD tasarımını ve uygulamalı atölye üretimini MATLAB/Simulink doğrulamasıyla birleştirerek uçuşa hazır İHA gövdeleri, otonom mobil robotlar, elektrikli araç ve yakıt hücresi enerji sistemleri ile cam elyaf kompozit yapılar geliştirmektedir. UFK Takımı ile TEKNOFEST 2025 Savaşan İHA Finalisti.",
+                    ctaProjects: "PROJELERİ İNCELE ↓",
+                    ctaContact: "DOĞRUDAN İLETİŞİM",
+                    heroStripLeft: "TEKNOFEST 2025 FİNALİSTİ · UFK TAKIMI",
+                    heroStripRight: "CAD · İHA GÖVDELERİ · ROBOTİK · SİMÜLASYON",
+
+                    plateTitle: "TEKNİK KÜNYE",
+                    plateLocLabel: "KONUM",
+                    plateLocVal: "İstanbul, Türkiye",
+                    plateInstLabel: "ÜNİVERSİTE",
+                    plateInstVal: "Kadir Has Üniversitesi — Mekatronik Müh. Lisans (2023–2027)",
+                    plateStatusLabel: "AKTİF DURUM",
+                    plateStatusVal: "3 Aktif Güz 2026 Projesi",
+                    plateLangLabel: "DİLLER",
+                    plateCertLabel: "LİSANS VE SERTİFİKALAR",
+                    plateCertVal: "KEGM B Sınıfı Amatör Telsiz, İlk Yardım (TİF / Kızılay), PADI Open Water, B/B1 Ehliyet",
+
+                    prjKicker: "BÖLÜM 01 // MÜHENDİSLİK KAYITLARI",
+                    prjTitle: "Projeler ve Teknik Çalışmalar",
+                    prjHint: "TEKNİK DETAY VE FOTOĞRAFLAR İÇİN HERHANGİ BİR SATIRA TIKLAYIN",
+                    colCode: "KOD",
+                    colCat: "DİSİPLİN",
+                    colDesc: "PROJE / KAPSAM",
+                    colYear: "DÖNEM",
+                    colStatus: "DURUM",
+
+                    expKicker: "BÖLÜM 02 // SAHA VE LABORATUVAR GEÇMİŞİ",
+                    expTitle: "Deneyim ve Liderlik",
+                    expHint: "SANAYİ · AKADEMİK ARAŞTIRMA · SEKRETARYA · İZCİLİK",
+                    viewPhotos: "FOTOĞRAFLARI GÖSTER [03]",
+                    hidePhotos: "FOTOĞRAFLARI GİZLE [03]",
+
+                    capKicker: "BÖLÜM 03 // TEKNİK MATRİS",
+                    capTitle: "Yetkinlikler ve Araçlar",
+                    capHint: "TASARIM · SİMÜLASYON · DONANIM · SAHA OPERASYONLARI",
+
+                    contactKicker: "BÖLÜM 04 // DOĞRUDAN KANALLAR",
+                    contactTitle: "İletişim ve Bağlantılar",
+                    contactHint: "İSTANBUL, TR · MÜHENDİSLİK STAJI VE PROJE İŞ BİRLİKLERİNE AÇIK",
+                    emailLabel: "E-POSTA ADRESİ",
+                    phoneLabel: "TELEFON / WHATSAPP",
+                    copyBtn: "KOPYALA",
+                    ytLinkLabel: "TEKNOFEST YOUTUBE VİDEOSU",
+                    footerRight: "İSTANBUL, TÜRKİYE · SAF HTML / CSS / JS İLE HAZIRLANDI",
+
+                    closeBtn: "KAPAT [ESC]",
+                    prevBtn: "← ÖNCEKİ",
+                    nextBtn: "SONRAKİ →",
+                    specSheetTag: "TEKNİK FÖY",
+                    deliverablesHead: "TEMEL ÇIKTILAR VE MÜHENDİSLİK ÇALIŞMALARI",
+                    toolsHead: "ARAÇLAR, DONANIM VE YAZILIM",
+                    galleryHead: "FOTOĞRAF DOKÜMANTASYONU VE MEDYA ALANLARI",
+                    placeholderSlot: "FOTOĞRAF ALANI — GÖRSEL EKLENEBİLİR",
+                    zoomTag: "BÜYÜT ↗",
+                    watchVideo: "TEKNOFEST VİDEOSUNU İZLE ↗",
+                    copiedPrefix: "PANOYA KOPYALANDI: ",
+                    copyFail: "ELLE KOPYALAYIN: "
+                }
+            };
+
+            /* =================================================================
+               PROJECT CATEGORIES
+            ================================================================= */
+            var CATEGORIES = [
+                { key: "ALL", label: { en: "ALL", tr: "TÜMÜ" } },
+                { key: "UAV / AERO", label: { en: "UAV / AERO", tr: "İHA / HAVACILIK" } },
+                { key: "ROBOTICS & SIM", label: { en: "ROBOTICS & SIM", tr: "ROBOTİK VE SİMÜLASYON" } },
+                { key: "MATERIALS / MFG", label: { en: "MATERIALS / MFG", tr: "MALZEME VE ÜRETİM" } },
+                { key: "RF / RADIO", label: { en: "RF / RADIO", tr: "RF VE TELSİZ" } }
+            ];
+
+            /* =================================================================
+               8 ENGINEERING PROJECTS DATA
+            ================================================================= */
+            var PROJECTS = [
+                {
+                    id: "PRJ-01",
+                    category: "UAV / AERO",
+                    year: "2024–2025",
+                    badgeSignal: true,
+                    badge: { en: "FINALIST", tr: "FİNALİST" },
+                    title: {
+                        en: "TEKNOFEST 2025 — Savaşan İHA (Team UFK)",
+                        tr: "TEKNOFEST 2025 — Savaşan İHA (UFK Takımı)"
+                    },
+                    shortDesc: {
+                        en: "Mechanic — Full mechanical development cycle, SolidWorks 3D modeling, structural optimization, and fabrication for TEKNOFEST 2025 Finals.",
+                        tr: "Mekanik — TEKNOFEST 2025 Finalleri için uçtan uca mekanik geliştirme, SolidWorks 3B modelleme, yapısal optimizasyon ve üretim."
+                    },
+                    role: {
+                        en: "Mechanic · Team UFK · TEKNOFEST 2025 Savaşan İHA Finals",
+                        tr: "Mekanik Ekip Üyesi · UFK Takımı · TEKNOFEST 2025 Savaşan İHA Finalleri"
+                    },
+                    summary: {
+                        en: "Served on the mechanical team for Team UFK reaching the TEKNOFEST 2025 Savaşan İHA Finals. Contributed across the full mechanical development cycle from SolidWorks 3D CAD and weight-to-strength structural optimization to manufacturing drawings, CNC/laser cutting, and hands-on airframe assembly.",
+                        tr: "TEKNOFEST 2025 Savaşan İHA Finallerine yükselen UFK Takımı'nın mekanik ekibinde görev aldı. SolidWorks 3B CAD tasarımından ağırlık-mukavemet optimizasyonuna, imalat teknik resimlerinden CNC/lazer kesim ve uçuşa hazır gövde montajına kadar tüm mekanik geliştirme sürecine aktif katkı sağladı."
+                    },
+                    metrics: [
+                        { label: { en: "COMPETITION", tr: "YARIŞMA" }, value: { en: "TEKNOFEST 2025 Finals", tr: "TEKNOFEST 2025 Finalleri" } },
+                        { label: { en: "TEAM / ROLE", tr: "TAKIM / GÖREV" }, value: { en: "Team UFK — Mechanic", tr: "UFK Takımı — Mekanik" } },
+                        { label: { en: "CAD & DRAWINGS", tr: "CAD VE TEKNİK RESİM" }, value: { en: "SolidWorks 3D & Mfg Drawings", tr: "SolidWorks 3B ve İmalat Resimleri" } },
+                        { label: { en: "FABRICATION", tr: "ÜRETİM" }, value: { en: "CNC / Laser & Airframe Assembly", tr: "CNC / Lazer ve Gövde Montajı" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Modeled flight-ready airframe components and internal mounts in SolidWorks.",
+                            "Optimized structural parts to balance airframe mass against flight maneuver loads.",
+                            "Prepared 2D manufacturing drawings for CNC/laser cutting and executed hands-on fabrication and final assembly."
+                        ],
+                        tr: [
+                            "Uçuşa hazır gövde bileşenlerini ve iç ekipman bağlantı elemanlarını SolidWorks ortamında modelledi.",
+                            "Uçuş manevra yüklerine karşı gövde ağırlığını dengelemek amacıyla yapısal parçaları optimize etti.",
+                            "CNC/lazer kesim için 2B imalat teknik resimlerini hazırladı; atölye üretimi ve son montaj aşamalarını yürüttü."
+                        ]
+                    },
+                    tools: {
+                        en: ["SolidWorks", "AutoCAD", "CNC Laser Cutting", "3D Printing", "Airframe Assembly"],
+                        tr: ["SolidWorks", "AutoCAD", "CNC Lazer Kesim", "3B Yazıcı", "Gövde Montajı"]
+                    },
+                    externalLink: "https://www.youtube.com/watch?v=8jFKJZIkRjM&t=12s"
+                },
+                {
+                    id: "PRJ-02",
+                    category: "UAV / AERO",
+                    year: "2025",
+                    badgeSignal: false,
+                    badge: { en: "CAD & BUILD", tr: "CAD VE ÜRETİM" },
+                    title: {
+                        en: "TEKNOFEST — Tri-Copter Fixed-Wing VTOL (Team UFK)",
+                        tr: "TEKNOFEST — Tri-Kopter Sabit Kanatlı VTOL (UFK Takımı)"
+                    },
+                    shortDesc: {
+                        en: "SolidWorks 3D CAD airframe design, propulsion/tilt layout integration, and hands-on mechanical build for TEKNOFEST.",
+                        tr: "TEKNOFEST için SolidWorks 3B CAD gövde tasarımı, itki/tilt yerleşim entegrasyonu ve uygulamalı mekanik üretim."
+                    },
+                    role: {
+                        en: "Mechanical CAD & Build · Team UFK",
+                        tr: "Mekanik CAD ve Üretim · UFK Takımı"
+                    },
+                    summary: {
+                        en: "Designed the 3D CAD airframe in SolidWorks and contributed directly to the mechanical build of Team UFK's tri-copter fixed-wing VTOL UAV for TEKNOFEST, integrating vertical-lift propulsion geometry, tilt hardware interfaces, and structural airframe assemblies.",
+                        tr: "UFK Takımı'nın TEKNOFEST için geliştirdiği tri-kopter sabit kanatlı VTOL İHA platformunun SolidWorks 3B CAD gövde çizimini gerçekleştirdi; dikey iniş-kalkış itki yerleşimi, tilt mekanizması bağlantıları ve gövde montaj süreçlerinde bizzat görev aldı."
+                    },
+                    metrics: [
+                        { label: { en: "CONFIGURATION", tr: "KONFİGÜRASYON" }, value: { en: "Tri-Copter Fixed-Wing VTOL", tr: "Tri-Kopter Sabit Kanatlı VTOL" } },
+                        { label: { en: "TEAM", tr: "TAKIM" }, value: { en: "Team UFK (TEKNOFEST)", tr: "UFK Takımı (TEKNOFEST)" } },
+                        { label: { en: "PRIMARY SCOPE", tr: "TEMEL KAPSAM" }, value: { en: "3D CAD Airframe & Tilt Layout", tr: "3B CAD Gövde ve Tilt Yerleşimi" } },
+                        { label: { en: "EXECUTION", tr: "UYGULAMA" }, value: { en: "Fabrication & Assembly", tr: "Üretim ve Montaj" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Created complete SolidWorks 3D CAD assemblies for the tri-copter fixed-wing VTOL fuselage, wing mounts, and motor nacelles.",
+                            "Integrated propulsion and tilt-rotor layout tolerances for smooth hover-to-cruise transition mechanics.",
+                            "Participated hands-on in cutting, fitting, bonding, and assembling the physical airframe."
+                        ],
+                        tr: [
+                            "Tri-kopter sabit kanatlı VTOL gövdesi, kanat bağlantıları ve motor yuvaları için eksiksiz SolidWorks 3B CAD montajları oluşturdu.",
+                            "Dikey kalkıştan yatay uçuşa geçiş mekaniği için itki ve tilt-rotor yerleşim toleranslarını entegre etti.",
+                            "Fiziksel gövdenin kesim, alıştırma, yapıştırma ve mekanik montaj aşamalarında aktif rol aldı."
+                        ]
+                    },
+                    tools: {
+                        en: ["SolidWorks 3D CAD", "VTOL Airframe Design", "Tilt-Rotor Layout", "Hands-On Fabrication"],
+                        tr: ["SolidWorks 3B CAD", "VTOL Gövde Tasarımı", "Tilt-Rotor Yerleşimi", "Uygulamalı Üretim"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-03",
+                    category: "UAV / AERO",
+                    year: "2026–2027",
+                    badgeSignal: true,
+                    badge: { en: "IN PROGRESS", tr: "DEVAM EDİYOR" },
+                    title: {
+                        en: "Fixed-Wing VTOL UAV Capstone (Lift-Plus-Cruise Quad-Plane)",
+                        tr: "Sabit Kanatlı VTOL İHA Bitirme Projesi (Lift-Plus-Cruise Quad-Plane)"
+                    },
+                    shortDesc: {
+                        en: "Senior graduation project: lift-plus-cruise quad-plane sizing, structural materials, and disaster-response radio relay / biomedical payload integration.",
+                        tr: "Bitirme projesi: lift-plus-cruise quad-plane boyutlandırması, yapısal malzeme seçimi ve afet haberleşme rölesi / biyomedikal faydalı yük entegrasyonu."
+                    },
+                    role: {
+                        en: "Senior Mechatronics Graduation Project · Kadir Has University",
+                        tr: "Mekatronik Mühendisliği Bitirme Projesi · Kadir Has Üniversitesi"
+                    },
+                    summary: {
+                        en: "Senior Mechatronics capstone designing a lift-plus-cruise quad-plane VTOL UAV tailored for disaster-response missions, focusing on airframe sizing, structural material selection, and modular integration of an emergency radio relay and biomedical transport payload bay.",
+                        tr: "Afet sonrası müdahale görevleri için tasarlanan lift-plus-cruise quad-plane VTOL İHA bitirme projesi. Gövde ve kanat boyutlandırması, yapısal malzeme seçimi ile acil durum telsiz rölesi ve biyomedikal taşıma faydalı yük bölmesinin modüler entegrasyonuna odaklanmaktadır."
+                    },
+                    metrics: [
+                        { label: { en: "ARCHITECTURE", tr: "MİMARİ" }, value: { en: "Lift-Plus-Cruise Quad-Plane", tr: "Lift-Plus-Cruise Quad-Plane" } },
+                        { label: { en: "MISSION PROFILE", tr: "GÖREV PROFİLİ" }, value: { en: "Disaster Radio Relay & Biomedical", tr: "Afet Telsiz Rölesi ve Biyomedikal" } },
+                        { label: { en: "ENGINEERING FOCUS", tr: "MÜHENDİSLİK ODAĞI" }, value: { en: "Airframe Sizing & Materials", tr: "Gövde Boyutlandırma ve Malzeme" } },
+                        { label: { en: "TIMELINE", tr: "TAKİP DÖNEMİ" }, value: { en: "2026–2027 Senior Capstone", tr: "2026–2027 Bitirme Projesi" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Conducting preliminary airframe sizing, center-of-gravity budgeting, and wing loading analysis for quad-plane transition stability.",
+                            "Evaluating composite and lightweight structural materials for high strength-to-weight mission endurance.",
+                            "Designing modular payload bay mounts for an emergency UHF/VHF radio relay and insulated biomedical cargo."
+                        ],
+                        tr: [
+                            "Quad-plane geçiş kararlılığı için ön gövde boyutlandırması, ağırlık merkezi bütçesi ve kanat yükleme analizleri yürütülüyor.",
+                            "Yüksek mukavemet/ağırlık oranı ve görev dayanımı için kompozit ve hafif yapısal malzemeler değerlendiriliyor.",
+                            "Acil durum telsiz rölesi ve yalıtımlı biyomedikal kargo için modüler faydalı yük bölmesi bağlantıları tasarlanıyor."
+                        ]
+                    },
+                    tools: {
+                        en: ["SolidWorks", "Quad-Plane VTOL Sizing", "Composite Structures", "Payload Integration"],
+                        tr: ["SolidWorks", "Quad-Plane VTOL Boyutlandırma", "Kompozit Yapılar", "Faydalı Yük Entegrasyonu"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-04",
+                    category: "ROBOTICS & SIM",
+                    year: "Fall 2026",
+                    badgeSignal: true,
+                    badge: { en: "IN PROGRESS", tr: "DEVAM EDİYOR" },
+                    title: {
+                        en: "Two-Wheeled Autonomous Mobile Robot (MTE 403)",
+                        tr: "İki Tekerlekli Otonom Mobil Robot (MTE 403)"
+                    },
+                    shortDesc: {
+                        en: "Differential-drive robot with Arduino Nano, TB6612FNG, Hall speed sensors, GY-521 IMU, ultrasonic/IR perception, FSM, and Simulink validation.",
+                        tr: "Arduino Nano, TB6612FNG, Hall hız sensörleri, GY-521 IMU, ultrasonik/IR algılama, sonlu durum makinesi ve Simulink doğrulamalı diferansiyel sürüşlü robot."
+                    },
+                    role: {
+                        en: "Final Project · MTE 403 · Kadir Has University",
+                        tr: "Dönem Sonu Projesi · MTE 403 · Kadir Has Üniversitesi"
+                    },
+                    summary: {
+                        en: "Designing, modeling, implementing, and experimentally validating a two-wheeled differential-drive autonomous mobile robot built around an Arduino Nano, TB6612FNG dual motor driver, geared DC motors with Hall-effect speed sensors, GY-521 IMU, forward ultrasonic sensor, and left/right IR proximity sensors.",
+                        tr: "Arduino Nano ana kontrolcü, TB6612FNG çift motor sürücü, Hall etkili hız sensörlü redüktörlü DC motorlar, GY-521 IMU, ön ultrasonik mesafe sensörü ve sol/sağ kızılötesi yakınlık sensörleri üzerine kurulu iki tekerlekli diferansiyel sürüşlü otonom mobil robotun tasarımı, modellenmesi ve deneysel doğrulaması."
+                    },
+                    metrics: [
+                        { label: { en: "CONTROLLER / DRIVE", tr: "KONTROLCÜ / SÜRÜCÜ" }, value: { en: "Arduino Nano + TB6612FNG", tr: "Arduino Nano + TB6612FNG" } },
+                        { label: { en: "SENSING SUITE", tr: "SENSÖR PAKETİ" }, value: { en: "Ultrasonic, L/R IR, GY-521, Hall", tr: "Ultrasonik, Sol/Sağ IR, GY-521, Hall" } },
+                        { label: { en: "CONTROL LOGIC", tr: "KONTROL MANTIĞI" }, value: { en: "5-State FSM & MATLAB/Simulink", tr: "5 Durumlu FSM ve MATLAB/Simulink" } },
+                        { label: { en: "VALIDATION", tr: "DOĞRULAMA" }, value: { en: "T-01 to T-06 Quantitative Matrix", tr: "T-01 – T-06 Nicel Test Matrisi" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Developed differential-drive kinematic equations and a MATLAB/Simulink simulation relating wheel velocities to linear and angular motion.",
+                            "Implemented a finite-state machine supporting Standby, Manual Control, Auto-Follow, Autonomous Obstacle Avoidance, and Fault/Safe Stop modes.",
+                            "Executing formal T-01 through T-06 verification tests (basic motion, sensor characterization, obstacle clearance, speed/response, and safety stop)."
+                        ],
+                        tr: [
+                            "Tekerlek hızlarını doğrusal ve açısal harekete bağlayan diferansiyel sürüş kinematik denklemlerini ve MATLAB/Simulink modelini geliştirdi.",
+                            "Bekleme (Standby), Manuel Kontrol, Otomatik Takip, Otonom Engelden Kaçınma ve Güvenli Duruş modlarını içeren sonlu durum makinesini (FSM) kodladı.",
+                            "Temel hareket, sensör karakterizasyonu, engel kaçınma mesafesi, hız/tepki süresi ve güvenli duruş için T-01 – T-06 doğrulama testlerini yürütüyor."
+                        ]
+                    },
+                    tools: {
+                        en: ["Arduino Nano / C++", "TB6612FNG", "GY-521 IMU", "Hall Sensors", "Ultrasonic & IR", "MATLAB / Simulink"],
+                        tr: ["Arduino Nano / C++", "TB6612FNG", "GY-521 IMU", "Hall Sensörler", "Ultrasonik ve IR", "MATLAB / Simulink"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-05",
+                    category: "ROBOTICS & SIM",
+                    year: "May 2026",
+                    badgeSignal: false,
+                    badge: { en: "2026", tr: "2026" },
+                    title: {
+                        en: "High-Voltage Electric Bus Battery Pack Simulation",
+                        tr: "Yüksek Gerilimli Elektrikli Otobüs Batarya Paketi Simülasyonu"
+                    },
+                    shortDesc: {
+                        en: "Liquid-cooled 250S2P LiFePO4 battery pack simulation in MATLAB Simulink & Simscape analyzing thermal behavior and SoC curves.",
+                        tr: "MATLAB Simulink ve Simscape ortamında sıvı soğutmalı 250S2P LiFePO4 batarya paketinin ısıl davranış ve SoC eğrileri simülasyonu."
+                    },
+                    role: {
+                        en: "System Modeling & Thermal Simulation · Kadir Has University",
+                        tr: "Sistem Modelleme ve Isıl Simülasyon · Kadir Has Üniversitesi"
+                    },
+                    summary: {
+                        en: "Built a liquid-cooled high-voltage electric bus battery pack simulation in MATLAB Simulink and Simscape using a 250S2P LiFePO4 cell architecture to evaluate pack thermal behavior, cooling response, and State-of-Charge (SoC) trajectories over realistic drive cycles.",
+                        tr: "MATLAB Simulink ve Simscape kullanarak 250S2P LiFePO4 hücre mimarisine sahip sıvı soğutmalı yüksek gerilimli elektrikli otobüs batarya paketi simülasyonu geliştirdi; gerçekçi sürüş çevrimleri boyunca ısıl davranış, soğutma performansı ve Şarj Durumu (SoC) eğrilerini analiz etti."
+                    },
+                    metrics: [
+                        { label: { en: "CELL ARCHITECTURE", tr: "HÜCRE MİMARİSİ" }, value: { en: "250S2P LiFePO4 Pack", tr: "250S2P LiFePO4 Paketi" } },
+                        { label: { en: "THERMAL MGMT", tr: "ISIL YÖNETİM" }, value: { en: "Liquid-Cooled Loop", tr: "Sıvı Soğutma Devresi" } },
+                        { label: { en: "ENVIRONMENT", tr: "ORTAM" }, value: { en: "MATLAB Simulink & Simscape", tr: "MATLAB Simulink ve Simscape" } },
+                        { label: { en: "ANALYSIS", tr: "ANALİZ" }, value: { en: "Thermal & SoC Drive Cycles", tr: "Isıl ve SoC Sürüş Çevrimleri" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Configured a 250-series, 2-parallel (250S2P) LiFePO4 high-voltage battery topology in Simscape.",
+                            "Coupled electrical load profiles with a liquid-cooling thermal network to track peak cell temperatures.",
+                            "Generated State-of-Charge (SoC), pack voltage, and thermal response curves across simulated transit drive cycles."
+                        ],
+                        tr: [
+                            "Simscape üzerinde 250 seri, 2 paralel (250S2P) LiFePO4 yüksek gerilimli batarya topolojisini yapılandırdı.",
+                            "Tepe hücre sıcaklıklarını izlemek için elektriksel yük profillerini sıvı soğutmalı ısıl ağ ile eşleştirdi.",
+                            "Simüle edilen toplu taşıma sürüş çevrimleri boyunca Şarj Durumu (SoC), paket gerilimi ve sıcaklık eğrilerini çıkardı."
+                        ]
+                    },
+                    tools: {
+                        en: ["MATLAB", "Simulink", "Simscape", "LiFePO4 250S2P", "Thermal Modeling"],
+                        tr: ["MATLAB", "Simulink", "Simscape", "LiFePO4 250S2P", "Isıl Modelleme"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-06",
+                    category: "ROBOTICS & SIM",
+                    year: "Apr 2026",
+                    badgeSignal: false,
+                    badge: { en: "2026", tr: "2026" },
+                    title: {
+                        en: "115 kW PEM Fuel Cell Vehicle Architecture",
+                        tr: "115 kW PEM Yakıt Hücreli Araç Mimarisi"
+                    },
+                    shortDesc: {
+                        en: "354-cell PEM fuel cell stack (115 kW, 230V, 500A) thermodynamic/fluid calculations, SolidWorks CAD, and 700-bar H2 storage sizing.",
+                        tr: "354 hücreli PEM yakıt hücresi yığını (115 kW, 230V, 500A) termodinamik/akışkan hesapları, SolidWorks CAD ve 700 bar H2 tank boyutlandırması."
+                    },
+                    role: {
+                        en: "Fuel Cell System & CAD Engineer · Kadir Has University",
+                        tr: "Yakıt Hücresi Sistem ve CAD Tasarımı · Kadir Has Üniversitesi"
+                    },
+                    summary: {
+                        en: "Designed a 354-cell PEM fuel cell stack delivering 115 kW (230V, 500A), completing fluid dynamic, thermodynamic, and voltage-loss calculations alongside detailed SolidWorks 3D CAD assemblies of parallel serpentine bipolar plates, MEAs, high-pressure structural end plates, adiabatic supercharger sizing, and four 700-bar hydrogen storage tanks for a 16-hour operating range.",
+                        tr: "115 kW (230V, 500A) güç üreten 354 hücreli PEM yakıt hücresi yığınını tasarladı; akışkanlar mekaniği, termodinamik ve gerilim kaybı hesaplarını tamamladı. Paralel serpantin bipolar plakalar, MEA katmanları ve yüksek basınçlı uç plakalar için SolidWorks 3B CAD montajları oluşturdu; 16 saatlik menzil için adyabatik süperşarj ve dört adet 700 bar hidrojen tankını boyutlandırdı."
+                    },
+                    metrics: [
+                        { label: { en: "STACK OUTPUT", tr: "YIĞIN ÇIKIŞI" }, value: { en: "115 kW (230V, 500A)", tr: "115 kW (230V, 500A)" } },
+                        { label: { en: "CELL COUNT", tr: "HÜCRE SAYISI" }, value: { en: "354 PEM Cells", tr: "354 PEM Hücresi" } },
+                        { label: { en: "H2 STORAGE", tr: "H2 DEPOLAMA" }, value: { en: "4 × 700-bar Tanks (16h Range)", tr: "4 × 700 Bar Tank (16 Saat Menzil)" } },
+                        { label: { en: "CAD SCOPE", tr: "CAD KAPSAMI" }, value: { en: "Serpentine Plates, MEAs, End Plates", tr: "Serpantin Plakalar, MEA, Uç Plakalar" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Completed activation, ohmic, and concentration voltage-loss modeling alongside full thermodynamic and fluid-flow balances.",
+                            "Modeled detailed SolidWorks 3D assemblies of parallel serpentine bipolar plates, membrane electrode assemblies (MEAs), and structural end plates.",
+                            "Sized the adiabatic air supercharger and four 700-bar compressed hydrogen tanks to meet a 16-hour vehicle endurance target."
+                        ],
+                        tr: [
+                            "Aktivasyon, omik ve konsantrasyon gerilim kaybı modellerinin yanı sıra termodinamik ve akışkan dengesi hesaplarını tamamladı.",
+                            "Paralel serpantin bipolar plakalar, membran elektrot üniteleri (MEA) ve yüksek basınçlı yapısal uç plakaların SolidWorks 3B montajlarını çizdi.",
+                            "16 saatlik araç çalışma menzili hedefine ulaşmak için adyabatik hava süperşarjını ve dört adet 700 bar hidrojen tankını boyutlandırdı."
+                        ]
+                    },
+                    tools: {
+                        en: ["SolidWorks 3D CAD", "PEM Fuel Cell Design", "Thermodynamics", "Fluid Dynamics", "700-bar H2 Sizing"],
+                        tr: ["SolidWorks 3B CAD", "PEM Yakıt Hücresi Tasarımı", "Termodinamik", "Akışkanlar Mekaniği", "700 Bar H2 Boyutlandırma"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-07",
+                    category: "MATERIALS / MFG",
+                    year: "Fall 2026",
+                    badgeSignal: true,
+                    badge: { en: "IN PROGRESS", tr: "DEVAM EDİYOR" },
+                    title: {
+                        en: "Glass Fiber-Reinforced Composite Plate Fabrication (FENS 203)",
+                        tr: "Cam Elyaf Takviyeli Kompozit Plaka Üretimi (FENS 203)"
+                    },
+                    shortDesc: {
+                        en: "Hand layup fabrication of a 200 × 200 × 3–5 mm GFRP plate (450 g/m² mat, ERA 4000 epoxy, 24h+ cure) with density, void, and fiber volume analysis.",
+                        tr: "450 g/m² cam elyaf keçe ve ERA 4000 epoksi ile 200 × 200 × 3–5 mm GFRP plaka el yatırması üretimi; yoğunluk, boşluk ve elyaf hacim oranı analizi."
+                    },
+                    role: {
+                        en: "Materials Science Project · FENS 203 · Kadir Has University",
+                        tr: "Malzeme Bilimi Projesi · FENS 203 · Kadir Has Üniversitesi"
+                    },
+                    summary: {
+                        en: "Manufacturing a 200 × 200 × 3–5 mm glass fiber-reinforced polymer (GFRP) composite plate using the hand layup method with 5–6 plies of 450 g/m² glass fiber mat, ERA 4000 epoxy resin, Polivaks SV6 mold release wax, and 24h+ weighted curing, followed by quantitative density, isotropy, void, and fiber volume fraction evaluation.",
+                        tr: "El yatırması yöntemiyle 5–6 katman 450 g/m² cam elyaf keçe, ERA 4000 epoksi reçine, Polivaks SV6 kalıp ayırıcı vaks ve 24+ saat ağırlıklı kürleme kullanarak 200 × 200 × 3–5 mm cam elyaf takviyeli polimer (GFRP) kompozit plaka üretimi ve kürleme sonrası yoğunluk, izotropi, hava boşluğu ve elyaf hacim oranı incelemesi."
+                    },
+                    metrics: [
+                        { label: { en: "TARGET GEOMETRY", tr: "HEDEF BOYUTLAR" }, value: { en: "200 × 200 × 3–5 mm", tr: "200 × 200 × 3–5 mm" } },
+                        { label: { en: "REINFORCEMENT", tr: "TAKVİYE MALZEMESİ" }, value: { en: "5–6 Plies · 450 g/m² Glass Mat", tr: "5–6 Katman · 450 g/m² Cam Keçe" } },
+                        { label: { en: "RESIN / RELEASE", tr: "REÇİNE / KALIP AYIRICI" }, value: { en: "ERA 4000 Epoxy · Polivaks SV6", tr: "ERA 4000 Epoksi · Polivaks SV6" } },
+                        { label: { en: "CHARACTERIZATION", tr: "KARAKTERİZASYON" }, value: { en: "Density, Isotropy, Voids & Vf", tr: "Yoğunluk, İzotropi, Boşluk ve Vf" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Calculated resin-to-fiber mass ratios and prepared 5–6 plies of 450 g/m² powder-binder glass fiber mat.",
+                            "Executing hand layup wet-out with roller consolidation and controlled weighted curing for 24+ hours.",
+                            "Evaluating cured plate density against literature values, inspecting void content, assessing isotropy, and estimating fiber volume fraction."
+                        ],
+                        tr: [
+                            "Reçine-elyaf kütle oranlarını hesapladı ve 5–6 katman 450 g/m² toz bağlayıcılı cam elyaf keçeyi hazırladı.",
+                            "Rulo ile hava boşluklarını gidererek el yatırması ıslatma işlemini ve 24+ saat kontrollü ağırlıklı kürlemeyi yürütüyor.",
+                            "Kürlenen plakanın yoğunluğunu literatür verileriyle karşılaştırıyor; boşluk içeriği, izotropi ve elyaf hacim oranını değerlendiriyor."
+                        ]
+                    },
+                    tools: {
+                        en: ["GFRP Hand Layup", "450 g/m² Glass Fiber Mat", "ERA 4000 Epoxy", "Polivaks SV6", "Materials Characterization"],
+                        tr: ["GFRP El Yatırması", "450 g/m² Cam Elyaf Keçe", "ERA 4000 Epoksi", "Polivaks SV6", "Malzeme Karakterizasyonu"]
+                    },
+                    externalLink: null
+                },
+                {
+                    id: "PRJ-08",
+                    category: "RF / RADIO",
+                    year: "Oct 2026",
+                    badgeSignal: false,
+                    badge: { en: "2026", tr: "2026" },
+                    title: {
+                        en: "70cm UHF Amateur Radio Antennas & DMR Hotspot",
+                        tr: "70 cm UHF Amatör Telsiz Antenleri ve DMR Hotspot"
+                    },
+                    shortDesc: {
+                        en: "Homemade 439.200 MHz 70cm UHF PVC flower pot & Yagi antennas with MMDVM Pi-Star DMR hotspot and TYT MD-390 for JOTA-JOTI & TGTIF.",
+                        tr: "JOTA-JOTI ve TGTIF izcilik haberleşmesi için 439.200 MHz el yapımı PVC flower pot ve Yagi antenler, MMDVM Pi-Star hotspot ve TYT MD-390 DMR istasyonu."
+                    },
+                    role: {
+                        en: "Licensed Amateur Radio Operator (KEGM Class B)",
+                        tr: "Lisanslı Amatör Telsiz Operatörü (KEGM B Sınıfı)"
+                    },
+                    summary: {
+                        en: "Designed, built, and field-tested homemade 439.200 MHz 70cm UHF PVC flower pot and directional Yagi antennas paired with an MMDVM Pi-Star DMR digital hotspot and TYT MD-390 handheld transceiver for JOTA-JOTI and Turkish scouting talkgroups (TGTIF).",
+                        tr: "KEGM B Sınıfı Amatör Telsizcilik belgesi kapsamında 439.200 MHz 70 cm UHF bandında çalışan el yapımı PVC flower pot ve yönlü Yagi antenler tasarlayıp sahada test etti; MMDVM Pi-Star DMR sayısal hotspot ve TYT MD-390 el telsizi ile eşleştirerek JOTA-JOTI ve Türkiye izcilik konuşma gruplarında (TGTIF) aktif kullandı."
+                    },
+                    metrics: [
+                        { label: { en: "FREQUENCY / BAND", tr: "FREKANS / BANT" }, value: { en: "439.200 MHz · 70cm UHF", tr: "439.200 MHz · 70 cm UHF" } },
+                        { label: { en: "ANTENNAS BUILT", tr: "ÜRETİLEN ANTENLER" }, value: { en: "PVC Flower Pot & Yagi", tr: "PVC Flower Pot ve Yagi" } },
+                        { label: { en: "DIGITAL RIG", tr: "SAYISAL İSTASYON" }, value: { en: "MMDVM Pi-Star + TYT MD-390", tr: "MMDVM Pi-Star + TYT MD-390" } },
+                        { label: { en: "DEPLOYMENT", tr: "SAHA KULLANIMI" }, value: { en: "JOTA-JOTI & TGTIF Talkgroups", tr: "JOTA-JOTI ve TGTIF Grupları" } }
+                    ],
+                    deliverables: {
+                        en: [
+                            "Fabricated and tuned homemade 439.200 MHz 70cm UHF PVC flower pot and Yagi antennas for reliable repeater and simplex range.",
+                            "Configured an MMDVM Pi-Star DMR hotspot and custom TYT MD-390 codeplugs for digital voice networks.",
+                            "Operated live JOTA-JOTI and Turkish scouting (TGTIF) talkgroup sessions for youth scouts."
+                        ],
+                        tr: [
+                            "Güvenilir röle ve simpleks erişimi için 439.200 MHz 70 cm UHF el yapımı PVC flower pot ve Yagi antenler üretip ayarladı.",
+                            "Sayısal ses ağları için MMDVM Pi-Star DMR hotspot ve özel TYT MD-390 kanal planları (codeplug) yapılandırdı.",
+                            "Genç izciler için canlı JOTA-JOTI ve Türkiye izcilik konuşma grubu (TGTIF) haberleşme oturumlarını yönetti."
+                        ]
+                    },
+                    tools: {
+                        en: ["70cm UHF Antennas", "PVC Flower Pot & Yagi", "MMDVM Pi-Star", "TYT MD-390 DMR", "KEGM Class B RF"],
+                        tr: ["70 cm UHF Antenler", "PVC Flower Pot ve Yagi", "MMDVM Pi-Star", "TYT MD-390 DMR", "KEGM B Sınıfı RF"]
+                    },
+                    externalLink: null
+                }
+            ];
+
+            /* =================================================================
+               4 EXPERIENCE & LEADERSHIP ENTRIES
+            ================================================================= */
+            var EXPERIENCES = [
+                {
+                    id: "EXP-01",
+                    period: { en: "Aug – Sep 2026", tr: "Ağu – Eyl 2026" },
+                    location: { en: "Nilüfer, Bursa", tr: "Nilüfer, Bursa" },
+                    org: { en: "ACT Otomotiv", tr: "ACT Otomotiv" },
+                    role: { en: "Engineering Intern (30 Working Days)", tr: "Mühendislik Stajyeri (30 İş Günü)" },
+                    summary: {
+                        en: "Completed a 30-working-day automotive manufacturing internship spanning SolidWorks mechanical design, robotic welding fixture assembly, CNC machining workflows, and CMM quality inspection.",
+                        tr: "SolidWorks mekanik tasarım, robotik kaynak fikstürü montajı, CNC talaşlı imalat süreçleri ve CMM kalite kontrol aşamalarını kapsayan 30 iş günlük otomotiv üretim stajını tamamladı."
+                    },
+                    bullets: {
+                        en: [
+                            "Modeled weldments, sheet metal parts, and surface geometries in SolidWorks for production tooling.",
+                            "Participated in manual assembly and alignment of robotic welding fixtures on the shop floor.",
+                            "Observed CNC machining operations and CMM dimensional quality control workflows (ACT QS & KUDEM)."
+                        ],
+                        tr: [
+                            "Üretim aparatları için SolidWorks ortamında profil (weldment), sac metal ve yüzey geometrileri modelledi.",
+                            "Üretim sahasında robotik kaynak fikstürlerinin manuel montaj ve hizalama süreçlerine katıldı.",
+                            "CNC işleme operasyonlarını ve CMM boyutsal kalite kontrol süreçlerini (ACT QS ve KUDEM) yerinde inceledi."
+                        ]
+                    },
+                    links: []
+                },
+                {
+                    id: "EXP-02",
+                    period: { en: "Jul – Aug 2025", tr: "Tem – Ağu 2025" },
+                    location: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" },
+                    org: { en: "Sabancı University Manufacturing Research Lab", tr: "Sabancı Üniversitesi Üretim Araştırma Laboratuvarı" },
+                    role: { en: "University Research Assistant", tr: "Üniversite Araştırma Asistanı" },
+                    summary: {
+                        en: "Conducted experimental and computational research on milling mechanics, chatter stability, dental machining literature, and MATLAB nonlinear modal parameter estimation.",
+                        tr: "Frezeleme mekaniği, tırlama (chatter) kararlılığı, dental talaşlı imalat literatürü ve MATLAB doğrusal olmayan modal parametre kestirimi üzerine araştırmalar yürüttü."
+                    },
+                    bullets: {
+                        en: [
+                            "Analyzed milling cutting forces, power estimation, chatter formation, and Stability Lobe Diagrams.",
+                            "Performed a systematic literature review on dental machining and compiled a structured 50-article database.",
+                            "Tested and validated a MATLAB Nonlinear Least Squares (NLS) model for modal parameter estimation across varying cutting conditions and noise levels."
+                        ],
+                        tr: [
+                            "Frezeleme kesme kuvvetleri, güç kestirimi, tırlama (chatter) oluşumu ve Kararlılık Lob Diyagramları üzerine analizler yaptı.",
+                            "Dental işleme konusunda sistematik literatür taraması gerçekleştirerek 50 makalelik bir veri tabanı oluşturdu.",
+                            "Değişen kesme koşulları ve gürültü seviyeleri altında modal parametre kestirimi için MATLAB Doğrusal Olmayan En Küçük Kareler (NLS) modelini test edip doğruladı."
+                        ]
+                    },
+                    links: []
+                },
+                {
+                    id: "EXP-03",
+                    period: { en: "25+ Conferences", tr: "25+ Konferans" },
+                    location: { en: "Istanbul & National Circuit", tr: "İstanbul ve Ulusal Konferanslar" },
+                    org: { en: "Model United Nations (MUN)", tr: "Model Birleşmiş Milletler (MUN)" },
+                    role: { en: "Senior Secretariat & Committee Chair", tr: "Üst Düzey Sekretarya ve Komite Başkanı" },
+                    summary: {
+                        en: "Participated in over 25 Model United Nations conferences — primarily as Committee Chair alongside Delegate appearances — and led academic and executive operations across senior Secretariat positions.",
+                        tr: "Çoğunluğu Komite Başkanı olmak üzere Delege görevleriyle birlikte 25'ten fazla Model Birleşmiş Milletler konferansında yer aldı; üst düzey Sekretarya görevlerinde akademik ve yönetsel süreçleri yönetti."
+                    },
+                    bullets: {
+                        en: [
+                            "Served as Secretary-General (SG) and twice as Deputy Secretary-General (DSG), including HASTRAIN 2026.",
+                            "Served as Academic Executive Assistant (AEA) at HASMUN 2026 and Under-Secretary-General (USG) for ICRC.",
+                            "Directed committee debate, crisis moderation, study guide editing, and delegate training across 25+ conferences."
+                        ],
+                        tr: [
+                            "Genel Sekreter (SG) ve HASTRAIN 2026 dahil olmak üzere iki kez Genel Sekreter Yardımcısı (DSG) olarak görev yaptı.",
+                            "HASMUN 2026'da Akademik Yürütme Asistanı (AEA) ve ICRC komitesinde Akademik Danışman / USG görevlerini üstlendi.",
+                            "25'ten fazla konferansta komite oturumu yönetimi, çalışma rehberi düzenleme ve delege eğitimlerini yürüttü."
+                        ]
+                    },
+                    links: []
+                },
+                {
+                    id: "EXP-04",
+                    period: { en: "Current", tr: "Devam Ediyor" },
+                    location: { en: "Istanbul, Türkiye", tr: "İstanbul, Türkiye" },
+                    org: { en: "Türkiye İzcilik Federasyonu (TİF) & Ümmet İzci Kulübü", tr: "Türkiye İzcilik Federasyonu (TİF) ve Ümmet İzci Kulübü" },
+                    role: { en: "Youth Scout Leader & Federation Volunteer", tr: "İzci Lideri ve Federasyon Gönüllüsü" },
+                    summary: {
+                        en: "Volunteering as a youth scout leader for Ümmet İzci Kulübü and Türkiye İzcilik Federasyonu, mentoring approximately 35 scouts aged 11 to 14 in outdoor discipline, teamwork, and amateur radio scouting.",
+                        tr: "Ümmet İzci Kulübü ve Türkiye İzcilik Federasyonu bünyesinde gönüllü izci lideri olarak 11–14 yaş aralığındaki yaklaşık 35 izciye doğa disiplini, takım çalışması ve amatör telsiz izciliği eğitimleri vermektedir."
+                    },
+                    bullets: {
+                        en: [
+                            "Trains ~35 youth scouts (ages 11–14) in campcraft, citizenship, leadership, and outdoor self-reliance.",
+                            "Designs cipher orienteering games and coordinates JOTA-JOTI amateur radio scouting sessions."
+                        ],
+                        tr: [
+                            "11–14 yaş grubundaki yaklaşık 35 izciye kampçılık, liderlik, sorumluluk ve doğada yaşam eğitimleri veriyor.",
+                            "Şifreli oryantiring parkurları hazırlıyor ve JOTA-JOTI amatör telsiz izciliği etkinliklerini koordine ediyor."
+                        ]
+                    },
+                    links: [
+                        { label: { en: "TİF WEBSITE ↗", tr: "TİF WEB SİTESİ ↗" }, url: "https://tif.org.tr/" },
+                        { label: { en: "@UMMETSCOUT ↗", tr: "@UMMETSCOUT ↗" }, url: "https://www.instagram.com/ummetscout?igsh=eXBqdnVrb2RmcDVh" }
+                    ]
+                }
+            ];
+
+            /* =================================================================
+               4-COLUMN CAPABILITIES MATRIX DATA
+            ================================================================= */
+            var CAPABILITIES = [
+                {
+                    code: "01",
+                    title: { en: "Mechanical & CAD", tr: "Mekanik ve CAD" },
+                    items: {
+                        en: [
+                            "SolidWorks (Weldments, Sheet Metal, Surfaces)",
+                            "AutoCAD 2D Drafting & Mfg Drawings",
+                            "GFRP Hand Layup Composites",
+                            "3D Printing (PLA / PETG / TPU)",
+                            "CNC Laser Cutting & Fixture Assembly"
+                        ],
+                        tr: [
+                            "SolidWorks (Profil, Sac Metal, Yüzeyler)",
+                            "AutoCAD 2B Çizim ve İmalat Resimleri",
+                            "GFRP El Yatırması Kompozitler",
+                            "3B Yazıcı Üretimi (PLA / PETG / TPU)",
+                            "CNC Lazer Kesim ve Fikstür Montajı"
+                        ]
+                    }
+                },
+                {
+                    code: "02",
+                    title: { en: "Simulation & Robotics", tr: "Simülasyon ve Robotik" },
+                    items: {
+                        en: [
+                            "MATLAB Scripting & Data Analysis",
+                            "Simulink & Simscape Physical Modeling",
+                            "Differential-Drive Kinematics & FSM",
+                            "Nonlinear Least Squares (NLS) Estimation",
+                            "Chatter & Stability Lobe Analysis"
+                        ],
+                        tr: [
+                            "MATLAB Programlama ve Veri Analizi",
+                            "Simulink ve Simscape Fiziksel Modelleme",
+                            "Diferansiyel Sürüş Kinematiği ve FSM",
+                            "Doğrusal Olmayan En Küçük Kareler (NLS)",
+                            "Tırlama ve Kararlılık Lob Analizi"
+                        ]
+                    }
+                },
+                {
+                    code: "03",
+                    title: { en: "Embedded & RF Systems", tr: "Gömülü ve RF Sistemler" },
+                    items: {
+                        en: [
+                            "Arduino Nano / Embedded C++",
+                            "Motor Drivers (TB6612FNG)",
+                            "Ultrasonic, IR, GY-521 IMU & Hall Sensors",
+                            "KEGM Class B Amateur Radio",
+                            "DMR / MMDVM Pi-Star & 70cm UHF Antennas"
+                        ],
+                        tr: [
+                            "Arduino Nano / Gömülü C++",
+                            "Motor Sürücüler (TB6612FNG)",
+                            "Ultrasonik, IR, GY-521 IMU ve Hall Sensörler",
+                            "KEGM B Sınıfı Amatör Telsizcilik",
+                            "DMR / MMDVM Pi-Star ve 70 cm UHF Antenler"
+                        ]
+                    }
+                },
+                {
+                    code: "04",
+                    title: { en: "Leadership & Field Ops", tr: "Liderlik ve Saha Operasyonları" },
+                    items: {
+                        en: [
+                            "25+ MUN Conferences (SG, 2× DSG, AEA, Chair)",
+                            "TİF Youth Scout Leader (~35 Scouts)",
+                            "First Aid Certified (TİF / Kızılay)",
+                            "PADI Open Water Diver · Class B/B1",
+                            "Trilingual: English / Turkish / Arabic"
+                        ],
+                        tr: [
+                            "25+ MUN Konferansı (SG, 2× DSG, AEA, Başkan)",
+                            "TİF İzci Lideri (~35 İzci)",
+                            "İlk Yardım Sertifikası (TİF / Kızılay)",
+                            "PADI Open Water Dalgıç · B/B1 Ehliyet",
+                            "Üç Dil: İngilizce / Türkçe / Arapça"
+                        ]
+                    }
+                }
+            ];
+
+            /* =================================================================
+               APPLICATION STATE
+            ================================================================= */
+            var currentLang = "en";
+            var currentCategory = "ALL";
+            var activeDrawerProjectId = null;
+            var openExpGalleries = {};
+            var lightboxItems = [];
+            var lightboxIndex = 0;
+            var toastTimer = null;
+
+            /* =================================================================
+               SAFE HELPERS
+            ================================================================= */
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function pad2(n) {
+                return n < 10 ? "0" + n : String(n);
+            }
+
+            function safeGetStorage(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function safeSetStorage(key, value) {
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (e) {
+                    /* Ignore file:// or restricted storage errors */
+                }
+            }
+
+            /* =================================================================
+               LIVE ISTANBUL 24-HOUR CLOCK (UTC+3)
+            ================================================================= */
+            function updateIstanbulClock() {
+                var el = document.getElementById("istanbul-clock");
+                if (!el) return;
+                try {
+                    var now = new Date();
+                    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+                    var ist = new Date(utcMs + 3 * 3600000);
+                    el.textContent = "IST " + pad2(ist.getHours()) + ":" + pad2(ist.getMinutes()) + ":" + pad2(ist.getSeconds()) + " UTC+3";
+                } catch (e) {
+                    el.textContent = "IST UTC+3";
+                }
+            }
+
+            /* =================================================================
+               MEDIA CARD RENDERER (DRAFTING PLACEHOLDER OR REAL IMAGE)
+            ================================================================= */
+            function buildMediaCardHtml(groupId, index, ratioClass) {
+                var list = MEDIA_CONFIG[groupId] || [];
+                var item = list[index];
+                if (!item) return "";
+                var t = UI[currentLang];
+                var caption = item[currentLang] || item.en || "";
+                var hasSrc = item.src && item.src.trim() !== "";
+
+                if (hasSrc) {
+                    return (
+                        '<div class="media-card">' +
+                            '<div class="media-frame ' + ratioClass + '">' +
+                                '<button type="button" class="media-img-btn" data-lb-group="' + escapeHtml(groupId) + '" data-lb-idx="' + index + '">' +
+                                    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(caption) + '" loading="lazy">' +
+                                    '<span class="media-zoom-tag">' + escapeHtml(t.zoomTag) + '</span>' +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="media-caption">' + escapeHtml(caption) + '</div>' +
+                        '</div>'
+                    );
+                }
+
+                return (
+                    '<div class="media-card">' +
+                        '<div class="media-frame ' + ratioClass + '">' +
+                            '<div class="draft-placeholder">' +
+                                '<span class="tick tick-tl" aria-hidden="true"></span>' +
+                                '<span class="tick tick-tr" aria-hidden="true"></span>' +
+                                '<span class="tick tick-bl" aria-hidden="true"></span>' +
+                                '<span class="tick tick-br" aria-hidden="true"></span>' +
+                                '<span class="draft-slot-label">' + escapeHtml(t.placeholderSlot) + '</span>' +
+                                '<span class="draft-hint">' + escapeHtml(item.hint) + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="media-caption">' + escapeHtml(caption) + '</div>' +
+                    '</div>'
+                );
+            }
+
+            /* =================================================================
+               RENDER FILTER TABS WITH LIVE COUNTS
+            ================================================================= */
+            function renderFilters() {
+                var container = document.getElementById("project-filters");
+                if (!container) return;
+                var html = "";
+                for (var i = 0; i < CATEGORIES.length; i++) {
+                    var cat = CATEGORIES[i];
+                    var count = 0;
+                    if (cat.key === "ALL") {
+                        count = PROJECTS.length;
+                    } else {
+                        for (var j = 0; j < PROJECTS.length; j++) {
+                            if (PROJECTS[j].category === cat.key) count++;
+                        }
+                    }
+                    var activeClass = currentCategory === cat.key ? " active" : "";
+                    html +=
+                        '<button type="button" class="filter-btn' + activeClass + '" data-category="' + escapeHtml(cat.key) + '">' +
+                            escapeHtml(cat.label[currentLang]) + ' [' + pad2(count) + ']' +
+                        '</button>';
+                }
+                container.innerHTML = html;
+            }
+
+            /* =================================================================
+               RENDER ENGINEERING PROJECT LEDGER
+            ================================================================= */
+            function renderProjects() {
+                var container = document.getElementById("project-ledger");
+                if (!container) return;
+                var html = "";
+
+                for (var i = 0; i < PROJECTS.length; i++) {
+                    var p = PROJECTS[i];
+                    if (currentCategory !== "ALL" && p.category !== currentCategory) continue;
+
+                    var catLabel = p.category;
+                    for (var c = 0; c < CATEGORIES.length; c++) {
+                        if (CATEGORIES[c].key === p.category) {
+                            catLabel = CATEGORIES[c].label[currentLang];
+                            break;
+                        }
+                    }
+
+                    var badgeClass = p.badgeSignal ? "badge badge-signal" : "badge";
+
+                    html +=
+                        '<button type="button" class="project-row" data-project-id="' + escapeHtml(p.id) + '">' +
+                            '<div class="row-mobile-top">' +
+                                '<span class="prj-id">' + escapeHtml(p.id) + '</span>' +
+                                '<span class="prj-cat">' + escapeHtml(catLabel) + '</span>' +
+                            '</div>' +
+                            '<div>' +
+                                '<div class="prj-main-title">' + escapeHtml(p.title[currentLang]) + '</div>' +
+                                '<div class="prj-main-sub">' + escapeHtml(p.shortDesc[currentLang]) + '</div>' +
+                            '</div>' +
+                            '<span class="prj-year tabular">' + escapeHtml(p.year) + '</span>' +
+                            '<div class="prj-status-col">' +
+                                '<span class="' + badgeClass + '">' + escapeHtml(p.badge[currentLang]) + '</span>' +
+                                '<span class="row-arrow" aria-hidden="true">→</span>' +
+                            '</div>' +
+                        '</button>';
+                }
+                container.innerHTML = html;
+            }
+
+            /* =================================================================
+               RENDER EXPERIENCE & LEADERSHIP LEDGER
+            ================================================================= */
+            function renderExperience() {
+                var container = document.getElementById("experience-list");
+                if (!container) return;
+                var t = UI[currentLang];
+                var html = "";
+
+                for (var i = 0; i < EXPERIENCES.length; i++) {
+                    var exp = EXPERIENCES[i];
+                    var isOpen = !!openExpGalleries[exp.id];
+                    var bulletsHtml = "";
+                    var bList = exp.bullets[currentLang] || [];
+                    for (var b = 0; b < bList.length; b++) {
+                        bulletsHtml += "<li>" + escapeHtml(bList[b]) + "</li>";
+                    }
+
+                    var linksHtml = "";
+                    for (var l = 0; l < exp.links.length; l++) {
+                        var lnk = exp.links[l];
+                        linksHtml +=
+                            '<a href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener noreferrer" class="exp-ext-link">' +
+                                escapeHtml(lnk.label[currentLang]) +
+                            '</a>';
+                    }
+
+                    var galleryHtml =
+                        buildMediaCardHtml(exp.id, 0, "ratio-4x3") +
+                        buildMediaCardHtml(exp.id, 1, "ratio-4x3") +
+                        buildMediaCardHtml(exp.id, 2, "ratio-4x3");
+
+                    html +=
+                        '<article class="exp-item">' +
+                            '<div class="exp-grid">' +
+                                '<div>' +
+                                    '<div class="exp-meta-id">' + escapeHtml(exp.id) + '</div>' +
+                                    '<div class="exp-period tabular">' + escapeHtml(exp.period[currentLang]) + '</div>' +
+                                    '<div class="exp-location">' + escapeHtml(exp.location[currentLang]) + '</div>' +
+                                '</div>' +
+                                '<div>' +
+                                    '<h3 class="exp-org">' + escapeHtml(exp.org[currentLang]) + '</h3>' +
+                                    '<div class="exp-role">' + escapeHtml(exp.role[currentLang]) + '</div>' +
+                                    '<p class="exp-summary">' + escapeHtml(exp.summary[currentLang]) + '</p>' +
+                                    '<ul class="exp-bullets">' + bulletsHtml + '</ul>' +
+                                    '<div class="exp-actions">' +
+                                        '<button type="button" class="exp-photo-btn' + (isOpen ? " open" : "") + '" data-exp-toggle="' + escapeHtml(exp.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+                                            escapeHtml(isOpen ? t.hidePhotos : t.viewPhotos) +
+                                        '</button>' +
+                                        linksHtml +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="exp-gallery-strip" id="gallery-' + escapeHtml(exp.id) + '"' + (isOpen ? "" : " hidden") + '>' +
+                                galleryHtml +
+                            '</div>' +
+                        '</article>';
+                }
+                container.innerHTML = html;
+            }
+
+            /* =================================================================
+               RENDER 4-COLUMN CAPABILITIES MATRIX
+            ================================================================= */
+            function renderCapabilities() {
+                var container = document.getElementById("capabilities-grid");
+                if (!container) return;
+                var html = "";
+
+                for (var i = 0; i < CAPABILITIES.length; i++) {
+                    var col = CAPABILITIES[i];
+                    var itemsHtml = "";
+                    var items = col.items[currentLang] || [];
+                    for (var j = 0; j < items.length; j++) {
+                        itemsHtml += "<li>" + escapeHtml(items[j]) + "</li>";
+                    }
+                    html +=
+                        '<div class="cap-col">' +
+                            '<div class="cap-index">CAT // ' + escapeHtml(col.code) + '</div>' +
+                            '<h3 class="cap-title">' + escapeHtml(col.title[currentLang]) + '</h3>' +
+                            '<ul class="cap-list">' + itemsHtml + '</ul>' +
+                        '</div>';
+                }
+                container.innerHTML = html;
+            }
+
+            /* =================================================================
+               SLIDE-OVER SPECIFICATION DRAWER
+            ================================================================= */
+            function findProjectById(id) {
+                for (var i = 0; i < PROJECTS.length; i++) {
+                    if (PROJECTS[i].id === id) return PROJECTS[i];
+                }
+                return null;
+            }
+
+            function renderDrawerContent(project) {
+                var t = UI[currentLang];
+                var codeEl = document.getElementById("drawer-code");
+                var bodyEl = document.getElementById("drawer-body");
+                if (!codeEl || !bodyEl || !project) return;
+
+                codeEl.textContent = project.id + " // " + t.specSheetTag;
+
+                var metricsHtml = "";
+                for (var i = 0; i < project.metrics.length; i++) {
+                    var m = project.metrics[i];
+                    metricsHtml +=
+                        '<div class="metric-cell">' +
+                            '<div class="metric-label">' + escapeHtml(m.label[currentLang]) + '</div>' +
+                            '<div class="metric-val">' + escapeHtml(m.value[currentLang]) + '</div>' +
+                        '</div>';
+                }
+
+                var delivHtml = "";
+                var dList = project.deliverables[currentLang] || [];
+                for (var d = 0; d < dList.length; d++) {
+                    delivHtml += "<li>" + escapeHtml(dList[d]) + "</li>";
+                }
+
+                var toolsHtml = "";
+                var tList = project.tools[currentLang] || [];
+                for (var k = 0; k < tList.length; k++) {
+                    toolsHtml += '<span class="tool-tag">' + escapeHtml(tList[k]) + '</span>';
+                }
+
+                var extBtnHtml = "";
+                if (project.externalLink) {
+                    extBtnHtml =
+                        '<div style="margin-bottom: 1.5rem;">' +
+                            '<a href="' + escapeHtml(project.externalLink) + '" target="_blank" rel="noopener noreferrer" class="btn-primary">' +
+                                escapeHtml(t.watchVideo) +
+                            '</a>' +
+                        '</div>';
+                }
+
+                var heroMedia = buildMediaCardHtml(project.id, 0, "ratio-16x9");
+                var subMedia = buildMediaCardHtml(project.id, 1, "ratio-4x3") + buildMediaCardHtml(project.id, 2, "ratio-4x3");
+
+                bodyEl.innerHTML =
+                    '<h2 id="drawer-title" class="drawer-title">' + escapeHtml(project.title[currentLang]) + '</h2>' +
+                    '<div class="drawer-role">' + escapeHtml(project.role[currentLang]) + ' · ' + escapeHtml(project.year) + '</div>' +
+                    '<p class="drawer-summary">' + escapeHtml(project.summary[currentLang]) + '</p>' +
+                    extBtnHtml +
+                    '<div class="drawer-metrics">' + metricsHtml + '</div>' +
+                    '<h3 class="drawer-subhead">' + escapeHtml(t.deliverablesHead) + '</h3>' +
+                    '<ul class="drawer-list">' + delivHtml + '</ul>' +
+                    '<h3 class="drawer-subhead">' + escapeHtml(t.toolsHead) + '</h3>' +
+                    '<div class="tag-row">' + toolsHtml + '</div>' +
+                    '<h3 class="drawer-subhead">' + escapeHtml(t.galleryHead) + '</h3>' +
+                    '<div class="drawer-gallery">' +
+                        heroMedia +
+                        '<div class="drawer-gallery-sub">' + subMedia + '</div>' +
+                    '</div>';
+            }
+
+            function openDrawer(projectId) {
+                var project = findProjectById(projectId);
+                var drawer = document.getElementById("spec-drawer");
+                if (!project || !drawer) return;
+                activeDrawerProjectId = projectId;
+                renderDrawerContent(project);
+                drawer.classList.add("open");
+                document.body.style.overflow = "hidden";
+                var closeBtn = document.getElementById("drawer-close-btn");
+                if (closeBtn) closeBtn.focus();
+            }
+
+            function closeDrawer() {
+                var drawer = document.getElementById("spec-drawer");
+                if (!drawer) return;
+                drawer.classList.remove("open");
+                activeDrawerProjectId = null;
+                var lb = document.getElementById("lightbox");
+                if (!lb || !lb.classList.contains("open")) {
+                    document.body.style.overflow = "";
+                }
+            }
+
+            /* =================================================================
+               FULL-SCREEN DARK LIGHTBOX
+            ================================================================= */
+            function openLightbox(groupId, clickedIndex) {
+                var raw = MEDIA_CONFIG[groupId] || [];
+                var valid = [];
+                var targetPos = 0;
+
+                for (var i = 0; i < raw.length; i++) {
+                    if (raw[i].src && raw[i].src.trim() !== "") {
+                        if (i === clickedIndex) targetPos = valid.length;
+                        valid.push(raw[i]);
+                    }
+                }
+                if (valid.length === 0) return;
+
+                lightboxItems = valid;
+                lightboxIndex = targetPos;
+                updateLightboxView();
+
+                var lb = document.getElementById("lightbox");
+                if (lb) {
+                    lb.classList.add("open");
+                    document.body.style.overflow = "hidden";
+                }
+            }
+
+            function updateLightboxView() {
+                var imgEl = document.getElementById("lightbox-img");
+                var capEl = document.getElementById("lightbox-caption");
+                var cntEl = document.getElementById("lightbox-counter");
+                if (!imgEl || !capEl || !cntEl || lightboxItems.length === 0) return;
+
+                var item = lightboxItems[lightboxIndex];
+                var caption = item[currentLang] || item.en || "";
+                imgEl.src = item.src;
+                imgEl.alt = caption;
+                capEl.textContent = caption;
+                cntEl.textContent = pad2(lightboxIndex + 1) + " / " + pad2(lightboxItems.length);
+            }
+
+            function stepLightbox(delta) {
+                if (lightboxItems.length === 0) return;
+                lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+                updateLightboxView();
+            }
+
+            function closeLightbox() {
+                var lb = document.getElementById("lightbox");
+                if (!lb) return;
+                lb.classList.remove("open");
+                if (!activeDrawerProjectId) {
+                    document.body.style.overflow = "";
+                }
+            }
+
+            /* =================================================================
+               CLIPBOARD COPY WITH FEEDBACK TOAST
+            ================================================================= */
+            function showToast(message) {
+                var toast = document.getElementById("copy-toast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("visible");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("visible");
+                }, 2600);
+            }
+
+            function copyText(text) {
+                var t = UI[currentLang];
+                var copied = false;
+
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.left = "-9999px";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand("copy");
+                    document.body.removeChild(ta);
+                } catch (e) {
+                    copied = false;
+                }
+
+                if (copied) {
+                    showToast(t.copiedPrefix + text);
+                    return;
+                }
+
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(function () {
+                            showToast(t.copiedPrefix + text);
+                        }, function () {
+                            showToast(t.copyFail + text);
+                        });
+                        return;
+                    }
+                } catch (e) {
+                    /* Fallback message below */
+                }
+
+                showToast(t.copyFail + text);
+            }
+
+            /* =================================================================
+               BILINGUAL LANGUAGE SWITCHER (EN | TR)
+            ================================================================= */
+            function applyLanguage(lang) {
+                currentLang = lang === "tr" ? "tr" : "en";
+                safeSetStorage("salman_ravy_lang", currentLang);
+
+                var t = UI[currentLang];
+                document.documentElement.lang = currentLang;
+                document.title = t.pageTitle;
+
+                var enBtn = document.getElementById("btn-lang-en");
+                var trBtn = document.getElementById("btn-lang-tr");
+                if (enBtn && trBtn) {
+                    enBtn.classList.toggle("active", currentLang === "en");
+                    trBtn.classList.toggle("active", currentLang === "tr");
+                    enBtn.setAttribute("aria-pressed", currentLang === "en" ? "true" : "false");
+                    trBtn.setAttribute("aria-pressed", currentLang === "tr" ? "true" : "false");
+                }
+
+                var nodes = document.querySelectorAll("[data-i18n]");
+                for (var i = 0; i < nodes.length; i++) {
+                    var key = nodes[i].getAttribute("data-i18n");
+                    if (key && Object.prototype.hasOwnProperty.call(t, key)) {
+                        nodes[i].textContent = t[key];
+                    }
+                }
+
+                renderFilters();
+                renderProjects();
+                renderExperience();
+                renderCapabilities();
+
+                if (activeDrawerProjectId) {
+                    var activeProj = findProjectById(activeDrawerProjectId);
+                    if (activeProj) renderDrawerContent(activeProj);
+                }
+
+                var lb = document.getElementById("lightbox");
+                if (lb && lb.classList.contains("open")) {
+                    updateLightboxView();
+                }
+            }
+
+            /* =================================================================
+               EVENT BINDINGS & SAFE INITIALIZATION
+            ================================================================= */
+            function init() {
+                updateIstanbulClock();
+                setInterval(updateIstanbulClock, 1000);
+
+                var enBtn = document.getElementById("btn-lang-en");
+                var trBtn = document.getElementById("btn-lang-tr");
+                if (enBtn) enBtn.addEventListener("click", function () { applyLanguage("en"); });
+                if (trBtn) trBtn.addEventListener("click", function () { applyLanguage("tr"); });
+
+                var filterBar = document.getElementById("project-filters");
+                if (filterBar) {
+                    filterBar.addEventListener("click", function (e) {
+                        var btn = e.target.closest("[data-category]");
+                        if (!btn) return;
+                        currentCategory = btn.getAttribute("data-category") || "ALL";
+                        renderFilters();
+                        renderProjects();
+                    });
+                }
+
+                var ledger = document.getElementById("project-ledger");
+                if (ledger) {
+                    ledger.addEventListener("click", function (e) {
+                        var row = e.target.closest("[data-project-id]");
+                        if (!row) return;
+                        openDrawer(row.getAttribute("data-project-id"));
+                    });
+                }
+
+                var expList = document.getElementById("experience-list");
+                if (expList) {
+                    expList.addEventListener("click", function (e) {
+                        var toggleBtn = e.target.closest("[data-exp-toggle]");
+                        if (toggleBtn) {
+                            var expId = toggleBtn.getAttribute("data-exp-toggle");
+                            openExpGalleries[expId] = !openExpGalleries[expId];
+                            renderExperience();
+                            return;
+                        }
+                        var imgBtn = e.target.closest("[data-lb-group]");
+                        if (imgBtn) {
+                            openLightbox(imgBtn.getAttribute("data-lb-group"), parseInt(imgBtn.getAttribute("data-lb-idx"), 10) || 0);
+                        }
+                    });
+                }
+
+                var drawer = document.getElementById("spec-drawer");
+                var drawerCloseBtn = document.getElementById("drawer-close-btn");
+                if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", closeDrawer);
+                if (drawer) {
+                    drawer.addEventListener("click", function (e) {
+                        if (e.target === drawer) {
+                            closeDrawer();
+                            return;
+                        }
+                        var imgBtn = e.target.closest("[data-lb-group]");
+                        if (imgBtn) {
+                            openLightbox(imgBtn.getAttribute("data-lb-group"), parseInt(imgBtn.getAttribute("data-lb-idx"), 10) || 0);
+                        }
+                    });
+                }
+
+                var lb = document.getElementById("lightbox");
+                var lbClose = document.getElementById("lightbox-close");
+                var lbPrev = document.getElementById("lightbox-prev");
+                var lbNext = document.getElementById("lightbox-next");
+                if (lbClose) lbClose.addEventListener("click", closeLightbox);
+                if (lbPrev) lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+                if (lbNext) lbNext.addEventListener("click", function () { stepLightbox(1); });
+                if (lb) {
+                    lb.addEventListener("click", function (e) {
+                        if (e.target === lb) closeLightbox();
+                    });
+                }
+
+                var copyBtns = document.querySelectorAll("[data-copy]");
+                for (var c = 0; c < copyBtns.length; c++) {
+                    copyBtns[c].addEventListener("click", function () {
+                        copyText(this.getAttribute("data-copy") || "");
+                    });
+                }
+
+                document.addEventListener("keydown", function (e) {
+                    var lightboxEl = document.getElementById("lightbox");
+                    var lbOpen = lightboxEl && lightboxEl.classList.contains("open");
+
+                    if (e.key === "Escape") {
+                        if (lbOpen) {
+                            closeLightbox();
+                        } else if (activeDrawerProjectId) {
+                            closeDrawer();
+                        }
+                    } else if (lbOpen && e.key === "ArrowLeft") {
+                        stepLightbox(-1);
+                    } else if (lbOpen && e.key === "ArrowRight") {
+                        stepLightbox(1);
+                    }
+                });
+
+                var savedLang = safeGetStorage("salman_ravy_lang");
+                applyLanguage(savedLang === "tr" ? "tr" : "en");
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
