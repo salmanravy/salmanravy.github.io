@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salman Ravy — Mechatronics Engineering Portfolio</title>
+    <meta name="description" content="Salman Ravy — Mechatronics Engineering student at Kadir Has University, Istanbul. UAV airframes, autonomous robots, EV and fuel-cell systems, composites. TEKNOFEST 2025 Savaşan İHA finalist.">
+    <meta name="author" content="Salman Ravy">
+    <meta name="theme-color" content="#f4f2ed">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Salman Ravy — Mechatronics Engineering Portfolio">
+    <meta property="og:description" content="UAV airframes, autonomous robots, EV and fuel-cell systems, composites. TEKNOFEST 2025 Savaşan İHA finalist with Team UFK.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='%23f4f2ed' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E">
 
     <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono (with crisp offline system fallbacks) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -253,16 +261,20 @@
         /* Mobile compact nav strip */
         .mobile-nav {
             display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            gap: 0.35rem;
             border-top: 1px solid var(--hairline);
-            padding: 0.45rem 1.25rem;
+            padding: 0.45rem 1rem;
             background-color: var(--bg-card);
         }
 
         .mobile-nav .nav-link {
+            flex: 1 1 auto;
             white-space: nowrap;
-            padding: 0.25rem 0.5rem;
+            text-align: center;
+            font-size: 0.66rem;
+            letter-spacing: 0.01em;
+            padding: 0.3rem 0.35rem;
             border: 1px solid var(--hairline);
             background-color: var(--bg-paper);
             border-radius: var(--radius);
@@ -1549,6 +1561,7 @@
                         <div class="hero-actions">
                             <a href="#projects" class="btn-primary" data-i18n="ctaProjects">INSPECT PROJECTS ↓</a>
                             <a href="#contact" class="btn-secondary" data-i18n="ctaContact">DIRECT CONTACT</a>
+                            <a href="SalmanRavy_CV.pdf" target="_blank" rel="noopener" class="btn-secondary" data-i18n="ctaCv">DOWNLOAD CV ↓</a>
                         </div>
                         <div class="hero-strip">
                             <span data-i18n="heroStripLeft">TEKNOFEST 2025 FINALIST · TEAM UFK</span>
@@ -1600,7 +1613,7 @@
                         <p class="section-kicker" data-i18n="prjKicker">SECTION 01 // ENGINEERING LEDGER</p>
                         <h2 class="section-title" data-i18n="prjTitle">Projects &amp; Technical Builds</h2>
                     </div>
-                    <p class="section-meta" data-i18n="prjHint">SELECT ANY ROW TO OPEN FULL SPEC DRAWER &amp; PHOTOS</p>
+                    <p class="section-meta" data-i18n="prjHint">SELECT ANY ROW TO OPEN THE FULL SPEC SHEET</p>
                 </div>
 
                 <!-- Filter Tabs (populated & updated dynamically with live counts) -->
@@ -1706,12 +1719,16 @@
                     </div>
 
                     <div class="links-grid">
-                        <a href="#" class="ext-row-link">
-                            <span>GITHUB</span>
+                        <a href="SalmanRavy_CV.pdf" target="_blank" rel="noopener" class="ext-row-link">
+                            <span data-i18n="cvLinkLabel">DOWNLOAD CV (PDF)</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/salman-ravy-426015358/" target="_blank" rel="noopener noreferrer" class="ext-row-link">
+                            <span>LINKEDIN</span>
                             <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="#" class="ext-row-link">
-                            <span>LINKEDIN</span>
+                        <a href="https://github.com/salamoniapeak95" target="_blank" rel="noopener noreferrer" class="ext-row-link">
+                            <span>GITHUB</span>
                             <span aria-hidden="true">↗</span>
                         </a>
                         <a href="https://www.youtube.com/watch?v=8jFKJZIkRjM&t=12s" target="_blank" rel="noopener noreferrer" class="ext-row-link">
@@ -1861,6 +1878,8 @@
                     heroBio: "Mechatronics Engineering student at Kadir Has University (2023–2027) building flight-ready UAV airframes, autonomous mobile robots, EV and fuel-cell energy systems, and glass-fiber composite structures — bridging SolidWorks CAD and hands-on fabrication with MATLAB/Simulink validation. TEKNOFEST 2025 Savaşan İHA Finalist with Team UFK.",
                     ctaProjects: "INSPECT PROJECTS ↓",
                     ctaContact: "DIRECT CONTACT",
+                    ctaCv: "DOWNLOAD CV ↓",
+                    cvLinkLabel: "DOWNLOAD CV (PDF)",
                     heroStripLeft: "TEKNOFEST 2025 FINALIST · TEAM UFK",
                     heroStripRight: "CAD · UAV AIRFRAMES · ROBOTICS · SIMULATION",
 
@@ -1877,7 +1896,7 @@
 
                     prjKicker: "SECTION 01 // ENGINEERING LEDGER",
                     prjTitle: "Projects & Technical Builds",
-                    prjHint: "SELECT ANY ROW TO OPEN FULL SPEC DRAWER & PHOTOS",
+                    prjHint: "SELECT ANY ROW TO OPEN THE FULL SPEC SHEET",
                     colCode: "CODE",
                     colCat: "DISCIPLINE",
                     colDesc: "PROJECT / SCOPE",
@@ -1887,8 +1906,8 @@
                     expKicker: "SECTION 02 // FIELD & LAB RECORD",
                     expTitle: "Experience & Leadership",
                     expHint: "INDUSTRY · ACADEMIC RESEARCH · SECRETARIAT · SCOUTING",
-                    viewPhotos: "VIEW PHOTOS [03]",
-                    hidePhotos: "HIDE PHOTOS [03]",
+                    viewPhotos: "VIEW PHOTOS",
+                    hidePhotos: "HIDE PHOTOS",
 
                     capKicker: "SECTION 03 // TECHNICAL MATRIX",
                     capTitle: "Capabilities & Tooling",
@@ -1928,6 +1947,8 @@
                     heroBio: "Kadir Has Üniversitesi Mekatronik Mühendisliği öğrencisi (2023–2027). SolidWorks CAD tasarımını ve uygulamalı atölye üretimini MATLAB/Simulink doğrulamasıyla birleştirerek uçuşa hazır İHA gövdeleri, otonom mobil robotlar, elektrikli araç ve yakıt hücresi enerji sistemleri ile cam elyaf kompozit yapılar geliştirmektedir. UFK Takımı ile TEKNOFEST 2025 Savaşan İHA Finalisti.",
                     ctaProjects: "PROJELERİ İNCELE ↓",
                     ctaContact: "DOĞRUDAN İLETİŞİM",
+                    ctaCv: "ÖZGEÇMİŞİ İNDİR ↓",
+                    cvLinkLabel: "ÖZGEÇMİŞ İNDİR (PDF)",
                     heroStripLeft: "TEKNOFEST 2025 FİNALİSTİ · UFK TAKIMI",
                     heroStripRight: "CAD · İHA GÖVDELERİ · ROBOTİK · SİMÜLASYON",
 
@@ -1944,7 +1965,7 @@
 
                     prjKicker: "BÖLÜM 01 // MÜHENDİSLİK KAYITLARI",
                     prjTitle: "Projeler ve Teknik Çalışmalar",
-                    prjHint: "TEKNİK DETAY VE FOTOĞRAFLAR İÇİN HERHANGİ BİR SATIRA TIKLAYIN",
+                    prjHint: "TEKNİK FÖY İÇİN HERHANGİ BİR SATIRA TIKLAYIN",
                     colCode: "KOD",
                     colCat: "DİSİPLİN",
                     colDesc: "PROJE / KAPSAM",
@@ -1954,8 +1975,8 @@
                     expKicker: "BÖLÜM 02 // SAHA VE LABORATUVAR GEÇMİŞİ",
                     expTitle: "Deneyim ve Liderlik",
                     expHint: "SANAYİ · AKADEMİK ARAŞTIRMA · SEKRETARYA · İZCİLİK",
-                    viewPhotos: "FOTOĞRAFLARI GÖSTER [03]",
-                    hidePhotos: "FOTOĞRAFLARI GİZLE [03]",
+                    viewPhotos: "FOTOĞRAFLARI GÖSTER",
+                    hidePhotos: "FOTOĞRAFLARI GİZLE",
 
                     capKicker: "BÖLÜM 03 // TEKNİK MATRİS",
                     capTitle: "Yetkinlikler ve Araçlar",
@@ -1992,6 +2013,7 @@
                 { key: "ALL", label: { en: "ALL", tr: "TÜMÜ" } },
                 { key: "UAV / AERO", label: { en: "UAV / AERO", tr: "İHA / HAVACILIK" } },
                 { key: "ROBOTICS & SIM", label: { en: "ROBOTICS & SIM", tr: "ROBOTİK VE SİMÜLASYON" } },
+                { key: "ENERGY / EV", label: { en: "ENERGY / EV", tr: "ENERJİ / EA" } },
                 { key: "MATERIALS / MFG", label: { en: "MATERIALS / MFG", tr: "MALZEME VE ÜRETİM" } },
                 { key: "RF / RADIO", label: { en: "RF / RADIO", tr: "RF VE TELSİZ" } }
             ];
@@ -2186,10 +2208,10 @@
                 },
                 {
                     id: "PRJ-05",
-                    category: "ROBOTICS & SIM",
+                    category: "ENERGY / EV",
                     year: "May 2026",
                     badgeSignal: false,
-                    badge: { en: "2026", tr: "2026" },
+                    badge: { en: "COMPLETE", tr: "TAMAMLANDI" },
                     title: {
                         en: "High-Voltage Electric Bus Battery Pack Simulation",
                         tr: "Yüksek Gerilimli Elektrikli Otobüs Batarya Paketi Simülasyonu"
@@ -2232,10 +2254,10 @@
                 },
                 {
                     id: "PRJ-06",
-                    category: "ROBOTICS & SIM",
+                    category: "ENERGY / EV",
                     year: "Apr 2026",
                     badgeSignal: false,
-                    badge: { en: "2026", tr: "2026" },
+                    badge: { en: "COMPLETE", tr: "TAMAMLANDI" },
                     title: {
                         en: "115 kW PEM Fuel Cell Vehicle Architecture",
                         tr: "115 kW PEM Yakıt Hücreli Araç Mimarisi"
@@ -2327,7 +2349,7 @@
                     category: "RF / RADIO",
                     year: "Oct 2026",
                     badgeSignal: false,
-                    badge: { en: "2026", tr: "2026" },
+                    badge: { en: "COMPLETE", tr: "TAMAMLANDI" },
                     title: {
                         en: "70cm UHF Amateur Radio Antennas & DMR Hotspot",
                         tr: "70 cm UHF Amatör Telsiz Antenleri ve DMR Hotspot"
@@ -2629,6 +2651,9 @@
                 var caption = item[currentLang] || item.en || "";
                 var hasSrc = item.src && item.src.trim() !== "";
 
+                // Empty slots are not shown to visitors: a card appears only once its photo exists.
+                if (!hasSrc) return "";
+
                 if (hasSrc) {
                     return (
                         '<div class="media-card">' +
@@ -2658,6 +2683,16 @@
                         '<div class="media-caption">' + escapeHtml(caption) + '</div>' +
                     '</div>'
                 );
+            }
+
+            // Indexes of the media items in a group that have a real photo.
+            function mediaIndexes(groupId) {
+                var list = MEDIA_CONFIG[groupId] || [];
+                var out = [];
+                for (var i = 0; i < list.length; i++) {
+                    if (list[i].src && list[i].src.trim() !== "") out.push(i);
+                }
+                return out;
             }
 
             /* =================================================================
@@ -2755,10 +2790,16 @@
                             '</a>';
                     }
 
-                    var galleryHtml =
-                        buildMediaCardHtml(exp.id, 0, "ratio-4x3") +
-                        buildMediaCardHtml(exp.id, 1, "ratio-4x3") +
-                        buildMediaCardHtml(exp.id, 2, "ratio-4x3");
+                    var expMedia = mediaIndexes(exp.id);
+                    var galleryHtml = "";
+                    for (var g = 0; g < expMedia.length; g++) {
+                        galleryHtml += buildMediaCardHtml(exp.id, expMedia[g], "ratio-4x3");
+                    }
+                    var photoCount = " [" + pad2(expMedia.length) + "]";
+                    var photoBtnHtml = expMedia.length === 0 ? "" :
+                        '<button type="button" class="exp-photo-btn' + (isOpen ? " open" : "") + '" data-exp-toggle="' + escapeHtml(exp.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+                            escapeHtml((isOpen ? t.hidePhotos : t.viewPhotos) + photoCount) +
+                        '</button>';
 
                     html +=
                         '<article class="exp-item">' +
@@ -2774,9 +2815,7 @@
                                     '<p class="exp-summary">' + escapeHtml(exp.summary[currentLang]) + '</p>' +
                                     '<ul class="exp-bullets">' + bulletsHtml + '</ul>' +
                                     '<div class="exp-actions">' +
-                                        '<button type="button" class="exp-photo-btn' + (isOpen ? " open" : "") + '" data-exp-toggle="' + escapeHtml(exp.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
-                                            escapeHtml(isOpen ? t.hidePhotos : t.viewPhotos) +
-                                        '</button>' +
+                                        photoBtnHtml +
                                         linksHtml +
                                     '</div>' +
                                 '</div>' +
@@ -2864,8 +2903,21 @@
                         '</div>';
                 }
 
-                var heroMedia = buildMediaCardHtml(project.id, 0, "ratio-16x9");
-                var subMedia = buildMediaCardHtml(project.id, 1, "ratio-4x3") + buildMediaCardHtml(project.id, 2, "ratio-4x3");
+                var prjMedia = mediaIndexes(project.id);
+                var galleryHtml = "";
+                if (prjMedia.length > 0) {
+                    var heroMedia = buildMediaCardHtml(project.id, prjMedia[0], "ratio-16x9");
+                    var subMedia = "";
+                    for (var s = 1; s < prjMedia.length; s++) {
+                        subMedia += buildMediaCardHtml(project.id, prjMedia[s], "ratio-4x3");
+                    }
+                    galleryHtml =
+                        '<h3 class="drawer-subhead">' + escapeHtml(t.galleryHead) + '</h3>' +
+                        '<div class="drawer-gallery">' +
+                            heroMedia +
+                            (subMedia ? '<div class="drawer-gallery-sub">' + subMedia + '</div>' : '') +
+                        '</div>';
+                }
 
                 bodyEl.innerHTML =
                     '<h2 id="drawer-title" class="drawer-title">' + escapeHtml(project.title[currentLang]) + '</h2>' +
@@ -2877,11 +2929,7 @@
                     '<ul class="drawer-list">' + delivHtml + '</ul>' +
                     '<h3 class="drawer-subhead">' + escapeHtml(t.toolsHead) + '</h3>' +
                     '<div class="tag-row">' + toolsHtml + '</div>' +
-                    '<h3 class="drawer-subhead">' + escapeHtml(t.galleryHead) + '</h3>' +
-                    '<div class="drawer-gallery">' +
-                        heroMedia +
-                        '<div class="drawer-gallery-sub">' + subMedia + '</div>' +
-                    '</div>';
+                    galleryHtml;
             }
 
             function openDrawer(projectId) {
